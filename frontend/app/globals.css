@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-void: #08090C;
+  --color-surface: #0F1014;
+  --color-ink: #F4F4F6;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background-color: #08090C;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #08090C;
+  color: #F4F4F6;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(127, 227, 255, 0.25);
+  color: #F4F4F6;
+}
+
+/* Focus ring — one canonical look, applied automatically via :focus-visible. */
+@layer base {
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid rgba(127, 227, 255, 0.7);
+    outline-offset: 2px;
+    border-radius: 6px;
+    transition: outline-offset 120ms var(--ease-out-expo);
+  }
+  button,
+  [role='button'],
+  a,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/* Respect reduced-motion universally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #08090C;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E2028;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2C2F3B;
+}
+
+/* Grain texture overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* Subtle grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Radial mask for sections */
+.mask-radial {
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+/* Text gradient utilities */
+.text-gradient-ice {
+  background: linear-gradient(180deg, #F4F4F6 0%, #9CA0AE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(90deg, #7FE3FF 0%, #22E2A5 50%, #C084FC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Hairline divider that accepts a semantic tone */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+}
+
+/* Shimmer line */
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(127, 227, 255, 0.8) 50%,
+    transparent 100%
+  );
+}
+
+/* Shimmer sweep — slides a highlight across a progress bar */
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.shimmer-sweep {
+  animation: shimmer-sweep 1.8s linear infinite;
+}
+
+/* Glass surfaces — two canonical elevations. */
+.glass {
+  background: rgba(15, 16, 20, 0.6);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(21, 23, 28, 0.8);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Serif display treatment */
+.serif-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+
+/* Chain path animation */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -40; }
+}
+
+.chain-path {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 2.5s linear infinite;
+}
+
+/* Aurora blob ambient background */
+.aurora-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-bg::before,
+.aurora-bg::after {
+  content: '';
+  position: absolute;
+  width: 60rem;
+  height: 60rem;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.22;
+}
+
+.aurora-bg::before {
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(circle, #7FE3FF 0%, transparent 60%);
+  animation: aurora 22s ease-in-out infinite;
+}
+
+.aurora-bg::after {
+  bottom: -30%;
+  right: -10%;
+  background: radial-gradient(circle, #22E2A5 0%, transparent 60%);
+  animation: aurora 28s ease-in-out infinite reverse;
+}
+
+/* Numeric feature — tabular digits for any .num class */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum", "cv11";
+}

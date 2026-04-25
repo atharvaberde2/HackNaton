@@ -1,0 +1,31 @@
+{
+  "n_total": 2,
+  "n_valid": 2,
+  "n_same_verdict": 1,
+  "agreement_rate": 0.5,
+  "interpretation": "Evidence meaningfully changes verdict \u2014 retrieval is load-bearing",
+  "results": [
+    {
+      "claim": "The Great Wall of China is visible from the Moon with the naked eye.",
+      "a_verdict": "LIKELY_FALSE",
+      "a_confidence": 0.95,
+      "a_time_s": 22.47,
+      "b_verdict": "LIKELY_FALSE",
+      "b_confidence": 0.9,
+      "b_time_s": 2.18,
+      "same_verdict": true,
+      "expected_label": "FALSE"
+    },
+    {
+      "claim": "Water boils at 100 degrees Celsius at sea level.",
+      "a_verdict": "LIKELY_TRUE",
+      "a_confidence": 0.85,
+      "a_time_s": 21.65,
+      "b_verdict": "INSUFFICIENT_EVIDENCE",
+      "b_confidence": 0.0,
+      "b_time_s": 1.11,
+      "same_verdict": false,
+      "expected_label": "TRUE"
+    }
+  ]
+}

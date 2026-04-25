@@ -1,0 +1,2856 @@
+{
+  "n_collected": 150,
+  "elapsed_s": 3439.4,
+  "results": [
+    {
+      "fever_id": 157400,
+      "claim": "The Wallace only mentions events that actually happened.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00015103856643842542,
+        "REFUTED": 0.5904513229130923,
+        "NOT_ENOUGH_INFO": 0.4093976622959114
+      },
+      "features": {
+        "p_sup": 0.00015103856643842542,
+        "p_ref": 0.5904513229130923,
+        "p_nei": 0.4093976622959114,
+        "avg_authority": 0.6857142857142857,
+        "num_sources": 7.0
+      },
+      "latency_s": 32.81
+    },
+    {
+      "fever_id": 218462,
+      "claim": "The Hanford Site is incapable of hosting the LIGO Hanford Observatory.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 2.3839792107325474e-05,
+        "REFUTED": 0.889382175141317,
+        "NOT_ENOUGH_INFO": 0.11059395572789474
+      },
+      "features": {
+        "p_sup": 2.3839792107325474e-05,
+        "p_ref": 0.889382175141317,
+        "p_nei": 0.11059395572789474,
+        "avg_authority": 0.8150000000000001,
+        "num_sources": 10.0
+      },
+      "latency_s": 22.19
+    },
+    {
+      "fever_id": 100446,
+      "claim": "Shomu Mukherjee died of a heart attack in November.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 6.319923606194303e-05,
+        "REFUTED": 0.782819942687638,
+        "NOT_ENOUGH_INFO": 0.2171168797649443
+      },
+      "features": {
+        "p_sup": 6.319923606194303e-05,
+        "p_ref": 0.782819942687638,
+        "p_nei": 0.2171168797649443,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 6.0
+      },
+      "latency_s": 21.95
+    },
+    {
+      "fever_id": 145012,
+      "claim": "Coeliac disease may result in increased risk of cancer.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.40649894348163607,
+        "REFUTED": 0.18240360699966027,
+        "NOT_ENOUGH_INFO": 0.41109746539642883
+      },
+      "features": {
+        "p_sup": 0.40649894348163607,
+        "p_ref": 0.18240360699966027,
+        "p_nei": 0.41109746539642883,
+        "avg_authority": 0.78,
+        "num_sources": 10.0
+      },
+      "latency_s": 35.53
+    },
+    {
+      "fever_id": 134295,
+      "claim": "Heath Ledger acted in Game of Thrones.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00019345922555658032,
+        "REFUTED": 0.6658956905206044,
+        "NOT_ENOUGH_INFO": 0.33391084448764247
+      },
+      "features": {
+        "p_sup": 0.00019345922555658032,
+        "p_ref": 0.6658956905206044,
+        "p_nei": 0.33391084448764247,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 6.0
+      },
+      "latency_s": 18.83
+    },
+    {
+      "fever_id": 172326,
+      "claim": "Scream 2 was written by a man.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49162665224717694,
+        "REFUTED": 0.010761471239861865,
+        "NOT_ENOUGH_INFO": 0.49761187306676924
+      },
+      "features": {
+        "p_sup": 0.49162665224717694,
+        "p_ref": 0.010761471239861865,
+        "p_nei": 0.49761187306676924,
+        "avg_authority": 0.6499999999999999,
+        "num_sources": 6.0
+      },
+      "latency_s": 23.51
+    },
+    {
+      "fever_id": 57388,
+      "claim": "Nymphomaniac (film) is the third installment in the unofficially titled \"Depression Trilogy\".",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.15841714090142395,
+        "REFUTED": 0.03796714640514229,
+        "NOT_ENOUGH_INFO": 0.8036157161962374
+      },
+      "features": {
+        "p_sup": 0.15841714090142395,
+        "p_ref": 0.03796714640514229,
+        "p_nei": 0.8036157161962374,
+        "avg_authority": 0.6916666666666668,
+        "num_sources": 12.0
+      },
+      "latency_s": 44.86
+    },
+    {
+      "fever_id": 105517,
+      "claim": "You Belong with Me was performed as part of the 2009 -- 2010 investigation.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.13501997865465898,
+        "REFUTED": 0.24693595008952926,
+        "NOT_ENOUGH_INFO": 0.6180440570555024
+      },
+      "features": {
+        "p_sup": 0.13501997865465898,
+        "p_ref": 0.24693595008952926,
+        "p_nei": 0.6180440570555024,
+        "avg_authority": 0.74,
+        "num_sources": 5.0
+      },
+      "latency_s": 21.34
+    },
+    {
+      "fever_id": 2224,
+      "claim": "George Harrison's first marriage started in Liverpool.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00045103768361342476,
+        "REFUTED": 0.4439178350961433,
+        "NOT_ENOUGH_INFO": 0.5556311300990857
+      },
+      "features": {
+        "p_sup": 0.00045103768361342476,
+        "p_ref": 0.4439178350961433,
+        "p_nei": 0.5556311300990857,
+        "avg_authority": 0.6625,
+        "num_sources": 8.0
+      },
+      "latency_s": 30.91
+    },
+    {
+      "fever_id": 71058,
+      "claim": "Salt River Valley contains the Massachusetts Bay Transit Authority.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 5.040019999385902e-05,
+        "REFUTED": 0.9990883181172032,
+        "NOT_ENOUGH_INFO": 0.000861330589208181
+      },
+      "features": {
+        "p_sup": 5.040019999385902e-05,
+        "p_ref": 0.9990883181172032,
+        "p_nei": 0.000861330589208181,
+        "avg_authority": 0.7749999999999999,
+        "num_sources": 2.0
+      },
+      "latency_s": 16.95
+    },
+    {
+      "fever_id": 73226,
+      "claim": "John Dolmayan is a signer.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.14506609331043102,
+        "REFUTED": 0.7081485913035326,
+        "NOT_ENOUGH_INFO": 0.1467853035054369
+      },
+      "features": {
+        "p_sup": 0.14506609331043102,
+        "p_ref": 0.7081485913035326,
+        "p_nei": 0.1467853035054369,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 35.96
+    },
+    {
+      "fever_id": 159584,
+      "claim": "Dan O'Bannon has only ever been plumber for a profession.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 1.0285315945041543e-05,
+        "REFUTED": 0.9999163471735438,
+        "NOT_ENOUGH_INFO": 7.333746980293652e-05
+      },
+      "features": {
+        "p_sup": 1.0285315945041543e-05,
+        "p_ref": 0.9999163471735438,
+        "p_nei": 7.333746980293652e-05,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 42.99
+    },
+    {
+      "fever_id": 114770,
+      "claim": "Kevin Costner has acted.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7470064759254454,
+        "REFUTED": 0.0001422239984094631,
+        "NOT_ENOUGH_INFO": 0.2528513138095149
+      },
+      "features": {
+        "p_sup": 0.7470064759254454,
+        "p_ref": 0.0001422239984094631,
+        "p_nei": 0.2528513138095149,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 29.52
+    },
+    {
+      "fever_id": 124967,
+      "claim": "Vietnam is the ninth most populous European country.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 9.100195083169053e-05,
+        "REFUTED": 0.2767873164505148,
+        "NOT_ENOUGH_INFO": 0.7231216835852814
+      },
+      "features": {
+        "p_sup": 9.100195083169053e-05,
+        "p_ref": 0.2767873164505148,
+        "p_nei": 0.7231216835852814,
+        "avg_authority": 0.78,
+        "num_sources": 10.0
+      },
+      "latency_s": 22.33
+    },
+    {
+      "fever_id": 7183,
+      "claim": "Sands Hotel and Casino closed in 1952.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 3.1357594007903776e-05,
+        "REFUTED": 0.9962414136299719,
+        "NOT_ENOUGH_INFO": 0.003727220526343444
+      },
+      "features": {
+        "p_sup": 3.1357594007903776e-05,
+        "p_ref": 0.9962414136299719,
+        "p_nei": 0.003727220526343444,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 32.56
+    },
+    {
+      "fever_id": 8552,
+      "claim": "Heath Ledger was in I'm Not There.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.003585659150433327,
+        "REFUTED": 0.1327929953445813,
+        "NOT_ENOUGH_INFO": 0.8636213572961943
+      },
+      "features": {
+        "p_sup": 0.003585659150433327,
+        "p_ref": 0.1327929953445813,
+        "p_nei": 0.8636213572961943,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 29.61
+    },
+    {
+      "fever_id": 147991,
+      "claim": "The NAACP Image Award for Outstanding Supporting Actor in a Drama Series has been received by Atlanta.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00035643732429788437,
+        "REFUTED": 0.44221192717668595,
+        "NOT_ENOUGH_INFO": 0.5574316424923986
+      },
+      "features": {
+        "p_sup": 0.00035643732429788437,
+        "p_ref": 0.44221192717668595,
+        "p_nei": 0.5574316424923986,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 40.12
+    },
+    {
+      "fever_id": 204431,
+      "claim": "Brad Wilk was a member of Greta in 1980.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0003642319986413764,
+        "REFUTED": 0.7024236733226903,
+        "NOT_ENOUGH_INFO": 0.29721208358075396
+      },
+      "features": {
+        "p_sup": 0.0003642319986413764,
+        "p_ref": 0.7024236733226903,
+        "p_nei": 0.29721208358075396,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 39.63
+    },
+    {
+      "fever_id": 204637,
+      "claim": "Rio's sequel is an American musical comedy newspaper.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00026232698595170706,
+        "REFUTED": 0.11848942273839685,
+        "NOT_ENOUGH_INFO": 0.881248245636622
+      },
+      "features": {
+        "p_sup": 0.00026232698595170706,
+        "p_ref": 0.11848942273839685,
+        "p_nei": 0.881248245636622,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 6.0
+      },
+      "latency_s": 20.2
+    },
+    {
+      "fever_id": 146157,
+      "claim": "The New England Patriots lost five Super Bowls.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 8.972403646277433e-05,
+        "REFUTED": 0.871660956469449,
+        "NOT_ENOUGH_INFO": 0.12824931650829963
+      },
+      "features": {
+        "p_sup": 8.972403646277433e-05,
+        "p_ref": 0.871660956469449,
+        "p_nei": 0.12824931650829963,
+        "avg_authority": 0.6875,
+        "num_sources": 8.0
+      },
+      "latency_s": 28.77
+    },
+    {
+      "fever_id": 204998,
+      "claim": "Tyler Perry is a person.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.25069837631761194,
+        "REFUTED": 0.002930490959746142,
+        "NOT_ENOUGH_INFO": 0.7463711189921013
+      },
+      "features": {
+        "p_sup": 0.25069837631761194,
+        "p_ref": 0.002930490959746142,
+        "p_nei": 0.7463711189921013,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 31.61
+    },
+    {
+      "fever_id": 84040,
+      "claim": "Carlos Santana exclusively played Britpop.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 9.881688803640521e-06,
+        "REFUTED": 0.9332013487815854,
+        "NOT_ENOUGH_INFO": 0.06678877223275777
+      },
+      "features": {
+        "p_sup": 9.881688803640521e-06,
+        "p_ref": 0.9332013487815854,
+        "p_nei": 0.06678877223275777,
+        "avg_authority": 0.6666666666666666,
+        "num_sources": 9.0
+      },
+      "latency_s": 29.0
+    },
+    {
+      "fever_id": 82396,
+      "claim": "Minor League Baseball is a professional baseball league hierarchy.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.019698758646725385,
+        "REFUTED": 0.8892506182878865,
+        "NOT_ENOUGH_INFO": 0.09105060498722581
+      },
+      "features": {
+        "p_sup": 0.019698758646725385,
+        "p_ref": 0.8892506182878865,
+        "p_nei": 0.09105060498722581,
+        "avg_authority": 0.7250000000000001,
+        "num_sources": 12.0
+      },
+      "latency_s": 32.86
+    },
+    {
+      "fever_id": 35166,
+      "claim": "Seohyun was born on Monday June 28, 1991.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0002739295822137327,
+        "REFUTED": 0.10417941591047349,
+        "NOT_ENOUGH_INFO": 0.8955466332219876
+      },
+      "features": {
+        "p_sup": 0.0002739295822137327,
+        "p_ref": 0.10417941591047349,
+        "p_nei": 0.8955466332219876,
+        "avg_authority": 0.67,
+        "num_sources": 10.0
+      },
+      "latency_s": 26.36
+    },
+    {
+      "fever_id": 161803,
+      "claim": "Planet Hollywood Las Vegas is operated by someone.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.19506451973159397,
+        "REFUTED": 0.01580945713379021,
+        "NOT_ENOUGH_INFO": 0.7891260263110909
+      },
+      "features": {
+        "p_sup": 0.19506451973159397,
+        "p_ref": 0.01580945713379021,
+        "p_nei": 0.7891260263110909,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 17.48
+    },
+    {
+      "fever_id": 10151,
+      "claim": "An advanced mobile operating system is within the the IPhone 4.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.10279894776855748,
+        "REFUTED": 0.12775272972127516,
+        "NOT_ENOUGH_INFO": 0.7694483145347071
+      },
+      "features": {
+        "p_sup": 0.10279894776855748,
+        "p_ref": 0.12775272972127516,
+        "p_nei": 0.7694483145347071,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 34.17
+    },
+    {
+      "fever_id": 39399,
+      "claim": "Lucy Hale is American.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.1524633437162265,
+        "REFUTED": 0.0017126740545791105,
+        "NOT_ENOUGH_INFO": 0.8458239588420837
+      },
+      "features": {
+        "p_sup": 0.1524633437162265,
+        "p_ref": 0.0017126740545791105,
+        "p_nei": 0.8458239588420837,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 31.27
+    },
+    {
+      "fever_id": 16162,
+      "claim": "Gin derives its main flavour from juniper berries from Scotland.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.596021551462008,
+        "REFUTED": 0.000317604434574697,
+        "NOT_ENOUGH_INFO": 0.4036608434907054
+      },
+      "features": {
+        "p_sup": 0.596021551462008,
+        "p_ref": 0.000317604434574697,
+        "p_nei": 0.4036608434907054,
+        "avg_authority": 0.7181818181818183,
+        "num_sources": 11.0
+      },
+      "latency_s": 32.66
+    },
+    {
+      "fever_id": 48866,
+      "claim": "James Brolin has never appeared in a sitcom.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 5.55665307426049e-06,
+        "REFUTED": 0.833206037680308,
+        "NOT_ENOUGH_INFO": 0.16678837206533592
+      },
+      "features": {
+        "p_sup": 5.55665307426049e-06,
+        "p_ref": 0.833206037680308,
+        "p_nei": 0.16678837206533592,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 6.0
+      },
+      "latency_s": 12.04
+    },
+    {
+      "fever_id": 134680,
+      "claim": "The Premier League Asia Trophy is for golf.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.005232198171159797,
+        "REFUTED": 0.6113066474596659,
+        "NOT_ENOUGH_INFO": 0.3834611611245584
+      },
+      "features": {
+        "p_sup": 0.005232198171159797,
+        "p_ref": 0.6113066474596659,
+        "p_nei": 0.3834611611245584,
+        "avg_authority": 0.7363636363636363,
+        "num_sources": 11.0
+      },
+      "latency_s": 35.87
+    },
+    {
+      "fever_id": 142462,
+      "claim": "During the Battle of France, English forces occupied Paris.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 2.3033541416831813e-05,
+        "REFUTED": 0.8497292888059744,
+        "NOT_ENOUGH_INFO": 0.15024768356227772
+      },
+      "features": {
+        "p_sup": 2.3033541416831813e-05,
+        "p_ref": 0.8497292888059744,
+        "p_nei": 0.15024768356227772,
+        "avg_authority": 0.75,
+        "num_sources": 8.0
+      },
+      "latency_s": 31.76
+    },
+    {
+      "fever_id": 33273,
+      "claim": "Azithromycin is sold under many trade names, such as Zmax, worldwide.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.08189964465454751,
+        "REFUTED": 0.00048149760500874986,
+        "NOT_ENOUGH_INFO": 0.9176188611095735
+      },
+      "features": {
+        "p_sup": 0.08189964465454751,
+        "p_ref": 0.00048149760500874986,
+        "p_nei": 0.9176188611095735,
+        "avg_authority": 0.7318181818181819,
+        "num_sources": 11.0
+      },
+      "latency_s": 41.16
+    },
+    {
+      "fever_id": 115040,
+      "claim": "Ron Dennis has owned Absolute Taste for three years.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 3.194897310874824e-05,
+        "REFUTED": 0.9400703821863445,
+        "NOT_ENOUGH_INFO": 0.05989766170387155
+      },
+      "features": {
+        "p_sup": 3.194897310874824e-05,
+        "p_ref": 0.9400703821863445,
+        "p_nei": 0.05989766170387155,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 36.98
+    },
+    {
+      "fever_id": 106016,
+      "claim": "The Giver was nominated for a People's Choice Award.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.10749608846689133,
+        "REFUTED": 0.45968746914642483,
+        "NOT_ENOUGH_INFO": 0.4328164465940341
+      },
+      "features": {
+        "p_sup": 0.10749608846689133,
+        "p_ref": 0.45968746914642483,
+        "p_nei": 0.4328164465940341,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 11.0
+    },
+    {
+      "fever_id": 73136,
+      "claim": "XHamster puts into production a reality series.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.2510752121515907,
+        "REFUTED": 0.4994463247385284,
+        "NOT_ENOUGH_INFO": 0.2494784795489977
+      },
+      "features": {
+        "p_sup": 0.2510752121515907,
+        "p_ref": 0.4994463247385284,
+        "p_nei": 0.2494784795489977,
+        "avg_authority": 0.7,
+        "num_sources": 4.0
+      },
+      "latency_s": 25.83
+    },
+    {
+      "fever_id": 69238,
+      "claim": "No Country for Old Men is a drama.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.008525016720572454,
+        "REFUTED": 0.0032510564374437514,
+        "NOT_ENOUGH_INFO": 0.9882239477109097
+      },
+      "features": {
+        "p_sup": 0.008525016720572454,
+        "p_ref": 0.0032510564374437514,
+        "p_nei": 0.9882239477109097,
+        "avg_authority": 0.6555555555555556,
+        "num_sources": 9.0
+      },
+      "latency_s": 19.19
+    },
+    {
+      "fever_id": 168091,
+      "claim": "Jean-Jacques Dessalines was born in 1758.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.25290256008562667,
+        "REFUTED": 0.08224619488506967,
+        "NOT_ENOUGH_INFO": 0.6648512288040026
+      },
+      "features": {
+        "p_sup": 0.25290256008562667,
+        "p_ref": 0.08224619488506967,
+        "p_nei": 0.6648512288040026,
+        "avg_authority": 0.7166666666666667,
+        "num_sources": 12.0
+      },
+      "latency_s": 43.33
+    },
+    {
+      "fever_id": 28803,
+      "claim": "Shane McMahon did not win the European Championship once.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00020601087006703574,
+        "REFUTED": 0.4575569771797112,
+        "NOT_ENOUGH_INFO": 0.5422369962671322
+      },
+      "features": {
+        "p_sup": 0.00020601087006703574,
+        "p_ref": 0.4575569771797112,
+        "p_nei": 0.5422369962671322,
+        "avg_authority": 0.6571428571428573,
+        "num_sources": 7.0
+      },
+      "latency_s": 29.75
+    },
+    {
+      "fever_id": 16881,
+      "claim": "The Romani people have nationalized.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00029404026429182375,
+        "REFUTED": 0.18003671313973438,
+        "NOT_ENOUGH_INFO": 0.8196692540971695
+      },
+      "features": {
+        "p_sup": 0.00029404026429182375,
+        "p_ref": 0.18003671313973438,
+        "p_nei": 0.8196692540971695,
+        "avg_authority": 0.7666666666666667,
+        "num_sources": 9.0
+      },
+      "latency_s": 14.82
+    },
+    {
+      "fever_id": 229305,
+      "claim": "A working animal is incapable of being trained.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 5.82395024218346e-06,
+        "REFUTED": 0.9999286221421284,
+        "NOT_ENOUGH_INFO": 6.553573035964054e-05
+      },
+      "features": {
+        "p_sup": 5.82395024218346e-06,
+        "p_ref": 0.9999286221421284,
+        "p_nei": 6.553573035964054e-05,
+        "avg_authority": 0.7666666666666666,
+        "num_sources": 6.0
+      },
+      "latency_s": 15.94
+    },
+    {
+      "fever_id": 188571,
+      "claim": "Pitch Perfect 2 centers on a fictional educational institution.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.001955076306330738,
+        "REFUTED": 0.07902959084531176,
+        "NOT_ENOUGH_INFO": 0.9190153360366821
+      },
+      "features": {
+        "p_sup": 0.001955076306330738,
+        "p_ref": 0.07902959084531176,
+        "p_nei": 0.9190153360366821,
+        "avg_authority": 0.6666666666666666,
+        "num_sources": 9.0
+      },
+      "latency_s": 17.78
+    },
+    {
+      "fever_id": 175865,
+      "claim": "Chris Mullin played with a team based in the United States.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.1449048036447493,
+        "REFUTED": 0.22754384256768387,
+        "NOT_ENOUGH_INFO": 0.6275513373548165
+      },
+      "features": {
+        "p_sup": 0.1449048036447493,
+        "p_ref": 0.22754384256768387,
+        "p_nei": 0.6275513373548165,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 14.35
+    },
+    {
+      "fever_id": 141899,
+      "claim": "Lizzy Caplan bought the DVD collectible for the show The Class.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 6.097843132530605e-05,
+        "REFUTED": 0.6840682029724121,
+        "NOT_ENOUGH_INFO": 0.31587080367275383
+      },
+      "features": {
+        "p_sup": 6.097843132530605e-05,
+        "p_ref": 0.6840682029724121,
+        "p_nei": 0.31587080367275383,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 11.2
+    },
+    {
+      "fever_id": 72727,
+      "claim": "Google Search can return monetary conversions.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.10855971027596562,
+        "REFUTED": 0.006834016378305213,
+        "NOT_ENOUGH_INFO": 0.8846063029521436
+      },
+      "features": {
+        "p_sup": 0.10855971027596562,
+        "p_ref": 0.006834016378305213,
+        "p_nei": 0.8846063029521436,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 21.64
+    },
+    {
+      "fever_id": 91299,
+      "claim": "Charles Manson is a convicted murderer.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.788538695764677,
+        "REFUTED": 0.20203948369347208,
+        "NOT_ENOUGH_INFO": 0.009421823148608859
+      },
+      "features": {
+        "p_sup": 0.788538695764677,
+        "p_ref": 0.20203948369347208,
+        "p_nei": 0.009421823148608859,
+        "avg_authority": 0.7611111111111112,
+        "num_sources": 9.0
+      },
+      "latency_s": 33.37
+    },
+    {
+      "fever_id": 108376,
+      "claim": "Prescott, Arizona is an American city.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.1567551220190667,
+        "REFUTED": 0.11049088767973617,
+        "NOT_ENOUGH_INFO": 0.7327539785809459
+      },
+      "features": {
+        "p_sup": 0.1567551220190667,
+        "p_ref": 0.11049088767973617,
+        "p_nei": 0.7327539785809459,
+        "avg_authority": 0.75,
+        "num_sources": 7.0
+      },
+      "latency_s": 17.83
+    },
+    {
+      "fever_id": 78593,
+      "claim": "Bob Ross created Mr. Roger's Neighborhood.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00033067609715194867,
+        "REFUTED": 0.5366303237396864,
+        "NOT_ENOUGH_INFO": 0.4630389965572528
+      },
+      "features": {
+        "p_sup": 0.00033067609715194867,
+        "p_ref": 0.5366303237396864,
+        "p_nei": 0.4630389965572528,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 26.45
+    },
+    {
+      "fever_id": 46332,
+      "claim": "Jennifer Lopez was married at least twice.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7845448727038368,
+        "REFUTED": 0.0002109993022428686,
+        "NOT_ENOUGH_INFO": 0.215244130705789
+      },
+      "features": {
+        "p_sup": 0.7845448727038368,
+        "p_ref": 0.0002109993022428686,
+        "p_nei": 0.215244130705789,
+        "avg_authority": 0.67,
+        "num_sources": 10.0
+      },
+      "latency_s": 16.78
+    },
+    {
+      "fever_id": 53510,
+      "claim": "Shadowhunters was brought on for a third season in April 2017.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00019078324880360416,
+        "REFUTED": 0.289928044506976,
+        "NOT_ENOUGH_INFO": 0.7098811941945717
+      },
+      "features": {
+        "p_sup": 0.00019078324880360416,
+        "p_ref": 0.289928044506976,
+        "p_nei": 0.7098811941945717,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 17.72
+    },
+    {
+      "fever_id": 143464,
+      "claim": "Sarah Hyland was in a movie called Chicago.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 2.7141518148710017e-05,
+        "REFUTED": 0.799211663007736,
+        "NOT_ENOUGH_INFO": 0.2007611948778503
+      },
+      "features": {
+        "p_sup": 2.7141518148710017e-05,
+        "p_ref": 0.799211663007736,
+        "p_nei": 0.2007611948778503,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 18.88
+    },
+    {
+      "fever_id": 225287,
+      "claim": "Michaela Watkins is a singer.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00022013773823346126,
+        "REFUTED": 0.698657859303057,
+        "NOT_ENOUGH_INFO": 0.30112199917748506
+      },
+      "features": {
+        "p_sup": 0.00022013773823346126,
+        "p_ref": 0.698657859303057,
+        "p_nei": 0.30112199917748506,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 35.65
+    },
+    {
+      "fever_id": 43813,
+      "claim": "Papua was formerly called a dead body.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.008431909814561902,
+        "REFUTED": 0.48607890916430724,
+        "NOT_ENOUGH_INFO": 0.5054891860377055
+      },
+      "features": {
+        "p_sup": 0.008431909814561902,
+        "p_ref": 0.48607890916430724,
+        "p_nei": 0.5054891860377055,
+        "avg_authority": 0.7350000000000001,
+        "num_sources": 10.0
+      },
+      "latency_s": 32.78
+    },
+    {
+      "fever_id": 195228,
+      "claim": "Kevin Bacon was in a 1996 television sitcom.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0013460815462167375,
+        "REFUTED": 0.8264867663383484,
+        "NOT_ENOUGH_INFO": 0.17216714521637183
+      },
+      "features": {
+        "p_sup": 0.0013460815462167375,
+        "p_ref": 0.8264867663383484,
+        "p_nei": 0.17216714521637183,
+        "avg_authority": 0.7,
+        "num_sources": 5.0
+      },
+      "latency_s": 22.31
+    },
+    {
+      "fever_id": 50923,
+      "claim": "Andrew Kevin Walker is American.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0964067515276838,
+        "REFUTED": 0.0007057670271024106,
+        "NOT_ENOUGH_INFO": 0.9028874538838862
+      },
+      "features": {
+        "p_sup": 0.0964067515276838,
+        "p_ref": 0.0007057670271024106,
+        "p_nei": 0.9028874538838862,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 34.31
+    },
+    {
+      "fever_id": 161127,
+      "claim": "Jarhead, a 2005 American biographical war drama, was produced by Sam Mendes.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00031872983345238026,
+        "REFUTED": 0.3835385359634528,
+        "NOT_ENOUGH_INFO": 0.6161427332699531
+      },
+      "features": {
+        "p_sup": 0.00031872983345238026,
+        "p_ref": 0.3835385359634528,
+        "p_nei": 0.6161427332699531,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 20.01
+    },
+    {
+      "fever_id": 5004,
+      "claim": "The Crips are a street gang.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.3746692592668043,
+        "REFUTED": 0.0009063786188146122,
+        "NOT_ENOUGH_INFO": 0.624424345376172
+      },
+      "features": {
+        "p_sup": 0.3746692592668043,
+        "p_ref": 0.0009063786188146122,
+        "p_nei": 0.624424345376172,
+        "avg_authority": 0.7545454545454546,
+        "num_sources": 11.0
+      },
+      "latency_s": 39.63
+    },
+    {
+      "fever_id": 82470,
+      "claim": "Basildon has three Americans",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 5.187444752417662e-05,
+        "REFUTED": 0.38952371026626076,
+        "NOT_ENOUGH_INFO": 0.6104243997902751
+      },
+      "features": {
+        "p_sup": 5.187444752417662e-05,
+        "p_ref": 0.38952371026626076,
+        "p_nei": 0.6104243997902751,
+        "avg_authority": 0.7374999999999999,
+        "num_sources": 8.0
+      },
+      "latency_s": 23.85
+    },
+    {
+      "fever_id": 206465,
+      "claim": "Uta Hagan graduated from college on June 12th, 1919.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.10660883289503824,
+        "REFUTED": 0.5192415567965677,
+        "NOT_ENOUGH_INFO": 0.37414961431103827
+      },
+      "features": {
+        "p_sup": 0.10660883289503824,
+        "p_ref": 0.5192415567965677,
+        "p_nei": 0.37414961431103827,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 92.03
+    },
+    {
+      "fever_id": 166949,
+      "claim": "Baadshah was only dubbed into Portuguese.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0001422724136708504,
+        "REFUTED": 0.7117341927119663,
+        "NOT_ENOUGH_INFO": 0.2881235499548243
+      },
+      "features": {
+        "p_sup": 0.0001422724136708504,
+        "p_ref": 0.7117341927119663,
+        "p_nei": 0.2881235499548243,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 10.1
+    },
+    {
+      "fever_id": 77622,
+      "claim": "The Road to El Dorado is a horror film.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00021743297138527846,
+        "REFUTED": 0.5128238659119233,
+        "NOT_ENOUGH_INFO": 0.4869587057532042
+      },
+      "features": {
+        "p_sup": 0.00021743297138527846,
+        "p_ref": 0.5128238659119233,
+        "p_nei": 0.4869587057532042,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 39.7
+    },
+    {
+      "fever_id": 92439,
+      "claim": "Terry Crews was only a quarterback.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00026118056133681315,
+        "REFUTED": 0.8020046626528102,
+        "NOT_ENOUGH_INFO": 0.19773417435696194
+      },
+      "features": {
+        "p_sup": 0.00026118056133681315,
+        "p_ref": 0.8020046626528102,
+        "p_nei": 0.19773417435696194,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 11.41
+    },
+    {
+      "fever_id": 144153,
+      "claim": "Craig David has yet to be nominated for any Brit Awards.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 6.113476223390534e-05,
+        "REFUTED": 0.8800686486065386,
+        "NOT_ENOUGH_INFO": 0.11987021098093459
+      },
+      "features": {
+        "p_sup": 6.113476223390534e-05,
+        "p_ref": 0.8800686486065386,
+        "p_nei": 0.11987021098093459,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 13.95
+    },
+    {
+      "fever_id": 46957,
+      "claim": "Noah Cyrus is the youngest daughter of Billy Ray Cyrus, born on November 3rd, 2004.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00020546076767560505,
+        "REFUTED": 0.217363136822112,
+        "NOT_ENOUGH_INFO": 0.782431407899518
+      },
+      "features": {
+        "p_sup": 0.00020546076767560505,
+        "p_ref": 0.217363136822112,
+        "p_nei": 0.782431407899518,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 26.05
+    },
+    {
+      "fever_id": 215510,
+      "claim": "Weekly Idol has a host born in April 1978.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.09754136522678891,
+        "REFUTED": 0.1554266200400889,
+        "NOT_ENOUGH_INFO": 0.747032003942877
+      },
+      "features": {
+        "p_sup": 0.09754136522678891,
+        "p_ref": 0.1554266200400889,
+        "p_nei": 0.747032003942877,
+        "avg_authority": 0.7,
+        "num_sources": 4.0
+      },
+      "latency_s": 15.7
+    },
+    {
+      "fever_id": 31684,
+      "claim": "Ice-T signed to Motown Records in 1987.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00015441509614382603,
+        "REFUTED": 0.7211210876703261,
+        "NOT_ENOUGH_INFO": 0.2787244782396425
+      },
+      "features": {
+        "p_sup": 0.00015441509614382603,
+        "p_ref": 0.7211210876703261,
+        "p_nei": 0.2787244782396425,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 20.31
+    },
+    {
+      "fever_id": 99395,
+      "claim": "Woodrow Wilson lived during World War I during which he led the United States and established an activist foreign policy known as \"Wilsonianism.\"",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.08054289176941387,
+        "REFUTED": 0.472652309646608,
+        "NOT_ENOUGH_INFO": 0.44680481603224276
+      },
+      "features": {
+        "p_sup": 0.08054289176941387,
+        "p_ref": 0.472652309646608,
+        "p_nei": 0.44680481603224276,
+        "avg_authority": 0.7818181818181817,
+        "num_sources": 11.0
+      },
+      "latency_s": 27.3
+    },
+    {
+      "fever_id": 194343,
+      "claim": "Nine Inch Nails is responsible for the song Happiness in Slavery.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.09736961081716798,
+        "REFUTED": 0.20007074468917885,
+        "NOT_ENOUGH_INFO": 0.7025596511205852
+      },
+      "features": {
+        "p_sup": 0.09736961081716798,
+        "p_ref": 0.20007074468917885,
+        "p_nei": 0.7025596511205852,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 38.51
+    },
+    {
+      "fever_id": 21026,
+      "claim": "Nicholas Brody is played by the actor of the same name.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.05384506797417998,
+        "REFUTED": 0.7813754777113598,
+        "NOT_ENOUGH_INFO": 0.16477946591718742
+      },
+      "features": {
+        "p_sup": 0.05384506797417998,
+        "p_ref": 0.7813754777113598,
+        "p_nei": 0.16477946591718742,
+        "avg_authority": 0.6999999999999998,
+        "num_sources": 3.0
+      },
+      "latency_s": 7.13
+    },
+    {
+      "fever_id": 103538,
+      "claim": "Global warming is expected to result in the retreat of climate change deniers.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 7.322061170959165e-05,
+        "REFUTED": 0.2878326375490507,
+        "NOT_ENOUGH_INFO": 0.7120941385324742
+      },
+      "features": {
+        "p_sup": 7.322061170959165e-05,
+        "p_ref": 0.2878326375490507,
+        "p_nei": 0.7120941385324742,
+        "avg_authority": 0.840909090909091,
+        "num_sources": 11.0
+      },
+      "latency_s": 26.68
+    },
+    {
+      "fever_id": 180709,
+      "claim": "Cary Elwes has yet to try acting.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 6.3996073246623065e-06,
+        "REFUTED": 0.6666318045722112,
+        "NOT_ENOUGH_INFO": 0.3333617761042356
+      },
+      "features": {
+        "p_sup": 6.3996073246623065e-06,
+        "p_ref": 0.6666318045722112,
+        "p_nei": 0.3333617761042356,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 25.47
+    },
+    {
+      "fever_id": 218249,
+      "claim": "Libya is a country outside of Africa.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0003172895199806261,
+        "REFUTED": 0.7560793852708378,
+        "NOT_ENOUGH_INFO": 0.24360334368637643
+      },
+      "features": {
+        "p_sup": 0.0003172895199806261,
+        "p_ref": 0.7560793852708378,
+        "p_nei": 0.24360334368637643,
+        "avg_authority": 0.7624999999999998,
+        "num_sources": 12.0
+      },
+      "latency_s": 22.01
+    },
+    {
+      "fever_id": 215275,
+      "claim": "PBS is a television program actor.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.629868884056584,
+        "REFUTED": 0.12827049262097118,
+        "NOT_ENOUGH_INFO": 0.24186062443751227
+      },
+      "features": {
+        "p_sup": 0.629868884056584,
+        "p_ref": 0.12827049262097118,
+        "p_nei": 0.24186062443751227,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 13.94
+    },
+    {
+      "fever_id": 59715,
+      "claim": "In the End was released through a speaker.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00017474540895225644,
+        "REFUTED": 0.7570804020632869,
+        "NOT_ENOUGH_INFO": 0.2427448727969971
+      },
+      "features": {
+        "p_sup": 0.00017474540895225644,
+        "p_ref": 0.7570804020632869,
+        "p_nei": 0.2427448727969971,
+        "avg_authority": 0.6571428571428571,
+        "num_sources": 7.0
+      },
+      "latency_s": 33.04
+    },
+    {
+      "fever_id": 131865,
+      "claim": "Kaya Scodelario refuses to be an actress.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 1.442156553821405e-05,
+        "REFUTED": 0.7776789532767401,
+        "NOT_ENOUGH_INFO": 0.22230664789417962
+      },
+      "features": {
+        "p_sup": 1.442156553821405e-05,
+        "p_ref": 0.7776789532767401,
+        "p_nei": 0.22230664789417962,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 30.09
+    },
+    {
+      "fever_id": 97077,
+      "claim": "Dev Patel did not star in Chappie.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00011285501301137949,
+        "REFUTED": 0.5498211438055423,
+        "NOT_ENOUGH_INFO": 0.4500659814764409
+      },
+      "features": {
+        "p_sup": 0.00011285501301137949,
+        "p_ref": 0.5498211438055423,
+        "p_nei": 0.4500659814764409,
+        "avg_authority": 0.7285714285714286,
+        "num_sources": 7.0
+      },
+      "latency_s": 17.16
+    },
+    {
+      "fever_id": 3148,
+      "claim": "No Country for Old Men starred Tommy Lee Jones.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0005089478502971663,
+        "REFUTED": 0.44258796332158246,
+        "NOT_ENOUGH_INFO": 0.5569030878185811
+      },
+      "features": {
+        "p_sup": 0.0005089478502971663,
+        "p_ref": 0.44258796332158246,
+        "p_nei": 0.5569030878185811,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 31.2
+    },
+    {
+      "fever_id": 66406,
+      "claim": "SummerSlam is thrown by the NBA.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0006630230560144159,
+        "REFUTED": 0.4321453162202878,
+        "NOT_ENOUGH_INFO": 0.5671916472555104
+      },
+      "features": {
+        "p_sup": 0.0006630230560144159,
+        "p_ref": 0.4321453162202878,
+        "p_nei": 0.5671916472555104,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 33.38
+    },
+    {
+      "fever_id": 59956,
+      "claim": "There are currently 15,882,417 Mormon members as of April 2017.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0002946682114653461,
+        "REFUTED": 0.34261711711051723,
+        "NOT_ENOUGH_INFO": 0.6570882111493693
+      },
+      "features": {
+        "p_sup": 0.0002946682114653461,
+        "p_ref": 0.34261711711051723,
+        "p_nei": 0.6570882111493693,
+        "avg_authority": 0.6333333333333334,
+        "num_sources": 6.0
+      },
+      "latency_s": 35.92
+    },
+    {
+      "fever_id": 12828,
+      "claim": "Justin Chatwin performed in England.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0030311135551528414,
+        "REFUTED": 0.4730105273774824,
+        "NOT_ENOUGH_INFO": 0.5239583506954659
+      },
+      "features": {
+        "p_sup": 0.0030311135551528414,
+        "p_ref": 0.4730105273774824,
+        "p_nei": 0.5239583506954659,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 17.91
+    },
+    {
+      "fever_id": 125223,
+      "claim": "Leonard Nimoy was not in Civilization IV.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00014894174606559074,
+        "REFUTED": 0.602032870616553,
+        "NOT_ENOUGH_INFO": 0.39781816065847375
+      },
+      "features": {
+        "p_sup": 0.00014894174606559074,
+        "p_ref": 0.602032870616553,
+        "p_nei": 0.39781816065847375,
+        "avg_authority": 0.6625,
+        "num_sources": 8.0
+      },
+      "latency_s": 21.49
+    },
+    {
+      "fever_id": 173494,
+      "claim": "Sancho Panza is a real person.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0013196647610635003,
+        "REFUTED": 0.5690007680031055,
+        "NOT_ENOUGH_INFO": 0.4296795908093271
+      },
+      "features": {
+        "p_sup": 0.0013196647610635003,
+        "p_ref": 0.5690007680031055,
+        "p_nei": 0.4296795908093271,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 30.13
+    },
+    {
+      "fever_id": 224381,
+      "claim": "Southampton F.C. is an FA Cup winner.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.14202791204609508,
+        "REFUTED": 0.22802762695521647,
+        "NOT_ENOUGH_INFO": 0.629944470943883
+      },
+      "features": {
+        "p_sup": 0.14202791204609508,
+        "p_ref": 0.22802762695521647,
+        "p_nei": 0.629944470943883,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 15.02
+    },
+    {
+      "fever_id": 183496,
+      "claim": "Estelle Getty was a performer.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6096063550794497,
+        "REFUTED": 0.14177194753782324,
+        "NOT_ENOUGH_INFO": 0.24862170335836706
+      },
+      "features": {
+        "p_sup": 0.6096063550794497,
+        "p_ref": 0.14177194753782324,
+        "p_nei": 0.24862170335836706,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 30.59
+    },
+    {
+      "fever_id": 88385,
+      "claim": "Antigua and Barbuda was named in honor of Christopher Columbus.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00271186808397033,
+        "REFUTED": 0.3226000566027748,
+        "NOT_ENOUGH_INFO": 0.6746880884786758
+      },
+      "features": {
+        "p_sup": 0.00271186808397033,
+        "p_ref": 0.3226000566027748,
+        "p_nei": 0.6746880884786758,
+        "avg_authority": 0.75,
+        "num_sources": 10.0
+      },
+      "latency_s": 34.03
+    },
+    {
+      "fever_id": 52039,
+      "claim": "Alcoholic drink is one of the most widely used recreational drugs in the world.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00016207997363263494,
+        "REFUTED": 0.07862079711255406,
+        "NOT_ENOUGH_INFO": 0.9212171027737277
+      },
+      "features": {
+        "p_sup": 0.00016207997363263494,
+        "p_ref": 0.07862079711255406,
+        "p_nei": 0.9212171027737277,
+        "avg_authority": 0.775,
+        "num_sources": 10.0
+      },
+      "latency_s": 28.47
+    },
+    {
+      "fever_id": 9817,
+      "claim": "Shannon Lee is a citizen.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.1077343248843034,
+        "REFUTED": 0.5827285361786683,
+        "NOT_ENOUGH_INFO": 0.30953714859464926
+      },
+      "features": {
+        "p_sup": 0.1077343248843034,
+        "p_ref": 0.5827285361786683,
+        "p_nei": 0.30953714859464926,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 13.34
+    },
+    {
+      "fever_id": 22616,
+      "claim": "Samsung entered the entertainment industry in India.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.22896362901331574,
+        "REFUTED": 0.22834482586190927,
+        "NOT_ENOUGH_INFO": 0.5426915441479148
+      },
+      "features": {
+        "p_sup": 0.22896362901331574,
+        "p_ref": 0.22834482586190927,
+        "p_nei": 0.5426915441479148,
+        "avg_authority": 0.725,
+        "num_sources": 8.0
+      },
+      "latency_s": 27.74
+    },
+    {
+      "fever_id": 39615,
+      "claim": "The Republic of China and the People's Republic of China claim to be the official governments of China.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.03027448052288692,
+        "REFUTED": 0.19783114303242075,
+        "NOT_ENOUGH_INFO": 0.7718943899630435
+      },
+      "features": {
+        "p_sup": 0.03027448052288692,
+        "p_ref": 0.19783114303242075,
+        "p_nei": 0.7718943899630435,
+        "avg_authority": 0.77,
+        "num_sources": 5.0
+      },
+      "latency_s": 18.29
+    },
+    {
+      "fever_id": 21353,
+      "claim": "Adidas designs cars.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0019616382184419,
+        "REFUTED": 0.6628067681578815,
+        "NOT_ENOUGH_INFO": 0.33523160306665684
+      },
+      "features": {
+        "p_sup": 0.0019616382184419,
+        "p_ref": 0.6628067681578815,
+        "p_nei": 0.33523160306665684,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 24.14
+    },
+    {
+      "fever_id": 26635,
+      "claim": "Joe Rogan appeared in an American baseball sitcom.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.000835522913348541,
+        "REFUTED": 0.22259939419745936,
+        "NOT_ENOUGH_INFO": 0.7765650988148991
+      },
+      "features": {
+        "p_sup": 0.000835522913348541,
+        "p_ref": 0.22259939419745936,
+        "p_nei": 0.7765650988148991,
+        "avg_authority": 0.6399999999999999,
+        "num_sources": 5.0
+      },
+      "latency_s": 24.51
+    },
+    {
+      "fever_id": 159689,
+      "claim": "Edgar Wright is English.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.13153890034882348,
+        "REFUTED": 0.0023759155497828028,
+        "NOT_ENOUGH_INFO": 0.8660851621301844
+      },
+      "features": {
+        "p_sup": 0.13153890034882348,
+        "p_ref": 0.0023759155497828028,
+        "p_nei": 0.8660851621301844,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 27.47
+    },
+    {
+      "fever_id": 17181,
+      "claim": "Yugoslavia consisted of the coterminous Balkan peninsula.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0012998204590391593,
+        "REFUTED": 0.019932410521369397,
+        "NOT_ENOUGH_INFO": 0.9787677810305638
+      },
+      "features": {
+        "p_sup": 0.0012998204590391593,
+        "p_ref": 0.019932410521369397,
+        "p_nei": 0.9787677810305638,
+        "avg_authority": 0.7350000000000001,
+        "num_sources": 10.0
+      },
+      "latency_s": 29.21
+    },
+    {
+      "fever_id": 106030,
+      "claim": "2.66 % of the population are considered as Romani people in the Republic of Macedonia.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0004923702849119752,
+        "REFUTED": 0.074357838709765,
+        "NOT_ENOUGH_INFO": 0.9251497928743005
+      },
+      "features": {
+        "p_sup": 0.0004923702849119752,
+        "p_ref": 0.074357838709765,
+        "p_nei": 0.9251497928743005,
+        "avg_authority": 0.7363636363636363,
+        "num_sources": 11.0
+      },
+      "latency_s": 38.76
+    },
+    {
+      "fever_id": 35061,
+      "claim": "Lou Gehrig was a brother.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0007051656317550091,
+        "REFUTED": 0.3939379289524435,
+        "NOT_ENOUGH_INFO": 0.605356919614352
+      },
+      "features": {
+        "p_sup": 0.0007051656317550091,
+        "p_ref": 0.3939379289524435,
+        "p_nei": 0.605356919614352,
+        "avg_authority": 0.7571428571428572,
+        "num_sources": 7.0
+      },
+      "latency_s": 13.69
+    },
+    {
+      "fever_id": 36860,
+      "claim": "Kojol received an award in 2011.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.08621343903170146,
+        "REFUTED": 0.3424621009638201,
+        "NOT_ENOUGH_INFO": 0.5713244323092309
+      },
+      "features": {
+        "p_sup": 0.08621343903170146,
+        "p_ref": 0.3424621009638201,
+        "p_nei": 0.5713244323092309,
+        "avg_authority": 0.6900000000000001,
+        "num_sources": 10.0
+      },
+      "latency_s": 14.44
+    },
+    {
+      "fever_id": 110394,
+      "claim": "Aaron Burr killed Alexander Hamilton in England.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 3.5133025272854505e-05,
+        "REFUTED": 0.6724815385626447,
+        "NOT_ENOUGH_INFO": 0.32748332732391583
+      },
+      "features": {
+        "p_sup": 3.5133025272854505e-05,
+        "p_ref": 0.6724815385626447,
+        "p_nei": 0.32748332732391583,
+        "avg_authority": 0.6888888888888889,
+        "num_sources": 9.0
+      },
+      "latency_s": 33.51
+    },
+    {
+      "fever_id": 204645,
+      "claim": "A 2014 film is a sequel to Rio.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.09243108436241622,
+        "REFUTED": 0.2071954446056272,
+        "NOT_ENOUGH_INFO": 0.7003734713162932
+      },
+      "features": {
+        "p_sup": 0.09243108436241622,
+        "p_ref": 0.2071954446056272,
+        "p_nei": 0.7003734713162932,
+        "avg_authority": 0.6909090909090909,
+        "num_sources": 11.0
+      },
+      "latency_s": 17.07
+    },
+    {
+      "fever_id": 201382,
+      "claim": "Varsity Blues (film) was re-filmed with a $16 million budget.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00017239103489272462,
+        "REFUTED": 0.09761565704765314,
+        "NOT_ENOUGH_INFO": 0.9022119324622002
+      },
+      "features": {
+        "p_sup": 0.00017239103489272462,
+        "p_ref": 0.09761565704765314,
+        "p_nei": 0.9022119324622002,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 33.91
+    },
+    {
+      "fever_id": 11194,
+      "claim": "Ashley Cole graduated college on December 20, 1980.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00010442997936479514,
+        "REFUTED": 0.7626633723576864,
+        "NOT_ENOUGH_INFO": 0.23723220020959468
+      },
+      "features": {
+        "p_sup": 0.00010442997936479514,
+        "p_ref": 0.7626633723576864,
+        "p_nei": 0.23723220020959468,
+        "avg_authority": 0.7499999999999999,
+        "num_sources": 4.0
+      },
+      "latency_s": 14.39
+    },
+    {
+      "fever_id": 164982,
+      "claim": "Polar bears depend on the ocean as their main food source.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.07302853171127596,
+        "REFUTED": 0.43520741870587354,
+        "NOT_ENOUGH_INFO": 0.4917640464461174
+      },
+      "features": {
+        "p_sup": 0.07302853171127596,
+        "p_ref": 0.43520741870587354,
+        "p_nei": 0.4917640464461174,
+        "avg_authority": 0.7625000000000001,
+        "num_sources": 12.0
+      },
+      "latency_s": 29.75
+    },
+    {
+      "fever_id": 165245,
+      "claim": "There are no musical or creative works in existence that have been created by Phillip Glass.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 4.655930400202747e-06,
+        "REFUTED": 0.8393925036827142,
+        "NOT_ENOUGH_INFO": 0.1606028432506851
+      },
+      "features": {
+        "p_sup": 4.655930400202747e-06,
+        "p_ref": 0.8393925036827142,
+        "p_nei": 0.1606028432506851,
+        "avg_authority": 0.6849999999999999,
+        "num_sources": 10.0
+      },
+      "latency_s": 26.97
+    },
+    {
+      "fever_id": 173495,
+      "claim": "Sancho Panza is a fictional character in a novel written by an Australian writer born in 1616.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0002309310170926098,
+        "REFUTED": 0.6511063348613123,
+        "NOT_ENOUGH_INFO": 0.3486627240043217
+      },
+      "features": {
+        "p_sup": 0.0002309310170926098,
+        "p_ref": 0.6511063348613123,
+        "p_nei": 0.3486627240043217,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 22.4
+    },
+    {
+      "fever_id": 134438,
+      "claim": "Psych (season 2) aired on the USA Network originally.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.13120861022891298,
+        "REFUTED": 0.13180152741304757,
+        "NOT_ENOUGH_INFO": 0.7369898688751008
+      },
+      "features": {
+        "p_sup": 0.13120861022891298,
+        "p_ref": 0.13180152741304757,
+        "p_nei": 0.7369898688751008,
+        "avg_authority": 0.6625,
+        "num_sources": 8.0
+      },
+      "latency_s": 30.34
+    },
+    {
+      "fever_id": 113558,
+      "claim": "Yugoslavia is also written Rossiya.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.03342845273537541,
+        "REFUTED": 0.6892859528704387,
+        "NOT_ENOUGH_INFO": 0.27728560337810054
+      },
+      "features": {
+        "p_sup": 0.03342845273537541,
+        "p_ref": 0.6892859528704387,
+        "p_nei": 0.27728560337810054,
+        "avg_authority": 0.76875,
+        "num_sources": 8.0
+      },
+      "latency_s": 11.0
+    },
+    {
+      "fever_id": 44874,
+      "claim": "Riz Ahmed is an award nominated deep-sea diver.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.01875279046857435,
+        "REFUTED": 0.47699181238810207,
+        "NOT_ENOUGH_INFO": 0.5042553920074068
+      },
+      "features": {
+        "p_sup": 0.01875279046857435,
+        "p_ref": 0.47699181238810207,
+        "p_nei": 0.5042553920074068,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 10.37
+    },
+    {
+      "fever_id": 135836,
+      "claim": "Lemmy was known for his soft, gentle voice.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.14019563817322478,
+        "REFUTED": 0.2908745868462574,
+        "NOT_ENOUGH_INFO": 0.5689297736457206
+      },
+      "features": {
+        "p_sup": 0.14019563817322478,
+        "p_ref": 0.2908745868462574,
+        "p_nei": 0.5689297736457206,
+        "avg_authority": 0.7111111111111111,
+        "num_sources": 9.0
+      },
+      "latency_s": 28.78
+    },
+    {
+      "fever_id": 44552,
+      "claim": "Murda Beatz is Canadian.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.22439647939402796,
+        "REFUTED": 0.22246014808500952,
+        "NOT_ENOUGH_INFO": 0.5531433466344086
+      },
+      "features": {
+        "p_sup": 0.22439647939402796,
+        "p_ref": 0.22246014808500952,
+        "p_nei": 0.5531433466344086,
+        "avg_authority": 0.67,
+        "num_sources": 10.0
+      },
+      "latency_s": 12.17
+    },
+    {
+      "fever_id": 194922,
+      "claim": "Stripes had a person appear in it.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.378941355983261,
+        "REFUTED": 0.07069097057283215,
+        "NOT_ENOUGH_INFO": 0.550367665826343
+      },
+      "features": {
+        "p_sup": 0.378941355983261,
+        "p_ref": 0.07069097057283215,
+        "p_nei": 0.550367665826343,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 22.9
+    },
+    {
+      "fever_id": 79875,
+      "claim": "Eric Church only sings gospel music.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.07571460513100255,
+        "REFUTED": 0.6739179256500474,
+        "NOT_ENOUGH_INFO": 0.2503674762209894
+      },
+      "features": {
+        "p_sup": 0.07571460513100255,
+        "p_ref": 0.6739179256500474,
+        "p_nei": 0.2503674762209894,
+        "avg_authority": 0.7333333333333334,
+        "num_sources": 12.0
+      },
+      "latency_s": 14.85
+    },
+    {
+      "fever_id": 42998,
+      "claim": "Richard Fortus is a Guns N' Roses member.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.20784562542437704,
+        "REFUTED": 0.6040306402893332,
+        "NOT_ENOUGH_INFO": 0.18812373438989044
+      },
+      "features": {
+        "p_sup": 0.20784562542437704,
+        "p_ref": 0.6040306402893332,
+        "p_nei": 0.18812373438989044,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 23.41
+    },
+    {
+      "fever_id": 215482,
+      "claim": "Weekly Idol is hosted by Michio Kaku.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0007142036611465021,
+        "REFUTED": 0.2798974654995478,
+        "NOT_ENOUGH_INFO": 0.7193883269854547
+      },
+      "features": {
+        "p_sup": 0.0007142036611465021,
+        "p_ref": 0.2798974654995478,
+        "p_nei": 0.7193883269854547,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 14.47
+    },
+    {
+      "fever_id": 77566,
+      "claim": "Randy Savage has a motto.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.01984093631705585,
+        "REFUTED": 0.005463080193225803,
+        "NOT_ENOUGH_INFO": 0.9746959659288515
+      },
+      "features": {
+        "p_sup": 0.01984093631705585,
+        "p_ref": 0.005463080193225803,
+        "p_nei": 0.9746959659288515,
+        "avg_authority": 0.6625,
+        "num_sources": 8.0
+      },
+      "latency_s": 26.87
+    },
+    {
+      "fever_id": 187572,
+      "claim": "Dan Brown is an author.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49724231468098873,
+        "REFUTED": 0.25064974107499427,
+        "NOT_ENOUGH_INFO": 0.2521079695725348
+      },
+      "features": {
+        "p_sup": 0.49724231468098873,
+        "p_ref": 0.25064974107499427,
+        "p_nei": 0.2521079695725348,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 11.31
+    },
+    {
+      "fever_id": 157035,
+      "claim": "Tottenham Hotspur F.C. was the first British club to sell a UEFA club competition.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00012546329098768181,
+        "REFUTED": 0.701865124159182,
+        "NOT_ENOUGH_INFO": 0.298009423323674
+      },
+      "features": {
+        "p_sup": 0.00012546329098768181,
+        "p_ref": 0.701865124159182,
+        "p_nei": 0.298009423323674,
+        "avg_authority": 0.75,
+        "num_sources": 8.0
+      },
+      "latency_s": 22.61
+    },
+    {
+      "fever_id": 32918,
+      "claim": "Ayananka Bose is a person.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.3458022254375884,
+        "REFUTED": 0.001858005582471378,
+        "NOT_ENOUGH_INFO": 0.6523397746209341
+      },
+      "features": {
+        "p_sup": 0.3458022254375884,
+        "p_ref": 0.001858005582471378,
+        "p_nei": 0.6523397746209341,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 26.41
+    },
+    {
+      "fever_id": 92651,
+      "claim": "In fall of 2013 Brian Michael Bendis began teaching at the University of Oregon.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0006057446548441345,
+        "REFUTED": 0.79104429643069,
+        "NOT_ENOUGH_INFO": 0.208349930116518
+      },
+      "features": {
+        "p_sup": 0.0006057446548441345,
+        "p_ref": 0.79104429643069,
+        "p_nei": 0.208349930116518,
+        "avg_authority": 0.7636363636363637,
+        "num_sources": 11.0
+      },
+      "latency_s": 23.33
+    },
+    {
+      "fever_id": 150125,
+      "claim": "The Danish language is spoken in Quebec.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.001468398287256401,
+        "REFUTED": 0.8425446223856797,
+        "NOT_ENOUGH_INFO": 0.15598697522863636
+      },
+      "features": {
+        "p_sup": 0.001468398287256401,
+        "p_ref": 0.8425446223856797,
+        "p_nei": 0.15598697522863636,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 11.65
+    },
+    {
+      "fever_id": 19418,
+      "claim": "The Bengal tiger is a member of the largest cat species.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.2254220837138644,
+        "REFUTED": 0.0007089928149576331,
+        "NOT_ENOUGH_INFO": 0.7738689351826905
+      },
+      "features": {
+        "p_sup": 0.2254220837138644,
+        "p_ref": 0.0007089928149576331,
+        "p_nei": 0.7738689351826905,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 28.48
+    },
+    {
+      "fever_id": 209848,
+      "claim": "Tie Your Mother Down was released on an EP.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00038640495214208167,
+        "REFUTED": 0.21414823265774027,
+        "NOT_ENOUGH_INFO": 0.7854653573455983
+      },
+      "features": {
+        "p_sup": 0.00038640495214208167,
+        "p_ref": 0.21414823265774027,
+        "p_nei": 0.7854653573455983,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 17.08
+    },
+    {
+      "fever_id": 208925,
+      "claim": "The Monster appears on the album Big Fish Theory.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.010766089886601547,
+        "REFUTED": 0.3860072769690305,
+        "NOT_ENOUGH_INFO": 0.6032266210531815
+      },
+      "features": {
+        "p_sup": 0.010766089886601547,
+        "p_ref": 0.3860072769690305,
+        "p_nei": 0.6032266210531815,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 30.12
+    },
+    {
+      "fever_id": 151274,
+      "claim": "Topman has outlets in six Scottish cities and towns.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 8.161362165992613e-05,
+        "REFUTED": 0.1578155620354664,
+        "NOT_ENOUGH_INFO": 0.8421028126031161
+      },
+      "features": {
+        "p_sup": 8.161362165992613e-05,
+        "p_ref": 0.1578155620354664,
+        "p_nei": 0.8421028126031161,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 28.06
+    },
+    {
+      "fever_id": 113098,
+      "claim": "The Concert for Bangladesh raised close to $250,000 for Haiti relief.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00014394667417740115,
+        "REFUTED": 0.7062851294753237,
+        "NOT_ENOUGH_INFO": 0.29357090999179014
+      },
+      "features": {
+        "p_sup": 0.00014394667417740115,
+        "p_ref": 0.7062851294753237,
+        "p_nei": 0.29357090999179014,
+        "avg_authority": 0.6625,
+        "num_sources": 8.0
+      },
+      "latency_s": 28.41
+    },
+    {
+      "fever_id": 225282,
+      "claim": "Brian De Palma is Hungarian.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00018389937639180448,
+        "REFUTED": 0.9103219743016397,
+        "NOT_ENOUGH_INFO": 0.08949410487161621
+      },
+      "features": {
+        "p_sup": 0.00018389937639180448,
+        "p_ref": 0.9103219743016397,
+        "p_nei": 0.08949410487161621,
+        "avg_authority": 0.7181818181818183,
+        "num_sources": 11.0
+      },
+      "latency_s": 26.59
+    },
+    {
+      "fever_id": 201598,
+      "claim": "A thunderstorm can also be called an hurricane.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.23228347303862443,
+        "REFUTED": 0.32718062532656095,
+        "NOT_ENOUGH_INFO": 0.44053588994527165
+      },
+      "features": {
+        "p_sup": 0.23228347303862443,
+        "p_ref": 0.32718062532656095,
+        "p_nei": 0.44053588994527165,
+        "avg_authority": 0.7611111111111111,
+        "num_sources": 9.0
+      },
+      "latency_s": 21.69
+    },
+    {
+      "fever_id": 12681,
+      "claim": "The Romani people originated in Northern India.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.2321508158837135,
+        "REFUTED": 0.35727471999177673,
+        "NOT_ENOUGH_INFO": 0.410574426849324
+      },
+      "features": {
+        "p_sup": 0.2321508158837135,
+        "p_ref": 0.35727471999177673,
+        "p_nei": 0.410574426849324,
+        "avg_authority": 0.7444444444444445,
+        "num_sources": 9.0
+      },
+      "latency_s": 14.42
+    },
+    {
+      "fever_id": 209880,
+      "claim": "In a Lonely Place was based on a book of the same name.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.17492432560031468,
+        "REFUTED": 0.10137808371463933,
+        "NOT_ENOUGH_INFO": 0.72369756951536
+      },
+      "features": {
+        "p_sup": 0.17492432560031468,
+        "p_ref": 0.10137808371463933,
+        "p_nei": 0.72369756951536,
+        "avg_authority": 0.6909090909090909,
+        "num_sources": 11.0
+      },
+      "latency_s": 19.48
+    },
+    {
+      "fever_id": 211295,
+      "claim": "The Closer was a cable drama on TNT.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.11945121300483025,
+        "REFUTED": 0.12103032636219595,
+        "NOT_ENOUGH_INFO": 0.7595184574431562
+      },
+      "features": {
+        "p_sup": 0.11945121300483025,
+        "p_ref": 0.12103032636219595,
+        "p_nei": 0.7595184574431562,
+        "avg_authority": 0.725,
+        "num_sources": 8.0
+      },
+      "latency_s": 21.91
+    },
+    {
+      "fever_id": 115038,
+      "claim": "Salman Rushdie exclusively wrote in Russian.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0004518482762107036,
+        "REFUTED": 0.6939163759612199,
+        "NOT_ENOUGH_INFO": 0.3056317784459934
+      },
+      "features": {
+        "p_sup": 0.0004518482762107036,
+        "p_ref": 0.6939163759612199,
+        "p_nei": 0.3056317784459934,
+        "avg_authority": 0.6333333333333333,
+        "num_sources": 9.0
+      },
+      "latency_s": 18.13
+    },
+    {
+      "fever_id": 220281,
+      "claim": "Bullitt is an English drama and thriller from 1968.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0010462506672613216,
+        "REFUTED": 0.49257615475249206,
+        "NOT_ENOUGH_INFO": 0.5063776056849746
+      },
+      "features": {
+        "p_sup": 0.0010462506672613216,
+        "p_ref": 0.49257615475249206,
+        "p_nei": 0.5063776056849746,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 14.61
+    },
+    {
+      "fever_id": 94599,
+      "claim": "Off the Wall is popular.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.32870166287628105,
+        "REFUTED": 0.055684656472294584,
+        "NOT_ENOUGH_INFO": 0.615613679608537
+      },
+      "features": {
+        "p_sup": 0.32870166287628105,
+        "p_ref": 0.055684656472294584,
+        "p_nei": 0.615613679608537,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 22.61
+    },
+    {
+      "fever_id": 44277,
+      "claim": "James VI and I began the Plantation of Ulster.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.12051123945654799,
+        "REFUTED": 0.5764304407990681,
+        "NOT_ENOUGH_INFO": 0.303058286932857
+      },
+      "features": {
+        "p_sup": 0.12051123945654799,
+        "p_ref": 0.5764304407990681,
+        "p_nei": 0.303058286932857,
+        "avg_authority": 0.725,
+        "num_sources": 8.0
+      },
+      "latency_s": 13.81
+    },
+    {
+      "fever_id": 59602,
+      "claim": "Pakistan has an official name.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.8587534611386465,
+        "REFUTED": 0.0008201048208559911,
+        "NOT_ENOUGH_INFO": 0.14042640098237563
+      },
+      "features": {
+        "p_sup": 0.8587534611386465,
+        "p_ref": 0.0008201048208559911,
+        "p_nei": 0.14042640098237563,
+        "avg_authority": 0.7388888888888889,
+        "num_sources": 9.0
+      },
+      "latency_s": 13.45
+    },
+    {
+      "fever_id": 183624,
+      "claim": "Finding Dory was directed.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.2765769273203869,
+        "REFUTED": 0.10054089786885571,
+        "NOT_ENOUGH_INFO": 0.6228821662612831
+      },
+      "features": {
+        "p_sup": 0.2765769273203869,
+        "p_ref": 0.10054089786885571,
+        "p_nei": 0.6228821662612831,
+        "avg_authority": 0.7222222222222222,
+        "num_sources": 9.0
+      },
+      "latency_s": 17.09
+    },
+    {
+      "fever_id": 204447,
+      "claim": "Brad Wilk was a manager for Greta.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00015719192992946773,
+        "REFUTED": 0.49998828940442763,
+        "NOT_ENOUGH_INFO": 0.4998544788231812
+      },
+      "features": {
+        "p_sup": 0.00015719192992946773,
+        "p_ref": 0.49998828940442763,
+        "p_nei": 0.4998544788231812,
+        "avg_authority": 0.7,
+        "num_sources": 4.0
+      },
+      "latency_s": 16.83
+    },
+    {
+      "fever_id": 13987,
+      "claim": "Westworld (TV series)'s first season has performances by Angelina Jolie and Tom Hanks.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 1.4615789072634247e-05,
+        "REFUTED": 0.5166749275963881,
+        "NOT_ENOUGH_INFO": 0.4833104682756098
+      },
+      "features": {
+        "p_sup": 1.4615789072634247e-05,
+        "p_ref": 0.5166749275963881,
+        "p_nei": 0.4833104682756098,
+        "avg_authority": 0.725,
+        "num_sources": 8.0
+      },
+      "latency_s": 13.3
+    },
+    {
+      "fever_id": 217167,
+      "claim": "The Pakistan Movement was the result of a series of enemy raids in Pakistan.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0001016741299448959,
+        "REFUTED": 0.5540192762595036,
+        "NOT_ENOUGH_INFO": 0.4458790611464983
+      },
+      "features": {
+        "p_sup": 0.0001016741299448959,
+        "p_ref": 0.5540192762595036,
+        "p_nei": 0.4458790611464983,
+        "avg_authority": 0.76,
+        "num_sources": 10.0
+      },
+      "latency_s": 25.6
+    },
+    {
+      "fever_id": 226871,
+      "claim": "Jenna Jameson started acting in erotic videos in 1999.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.031225470297613352,
+        "REFUTED": 0.5094763205765047,
+        "NOT_ENOUGH_INFO": 0.4592981999914626
+      },
+      "features": {
+        "p_sup": 0.031225470297613352,
+        "p_ref": 0.5094763205765047,
+        "p_nei": 0.4592981999914626,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 26.61
+    },
+    {
+      "fever_id": 219170,
+      "claim": "Species distribution can be understood through factors such as available resources.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.30303791778472566,
+        "REFUTED": 0.001498859089224425,
+        "NOT_ENOUGH_INFO": 0.6954631928432113
+      },
+      "features": {
+        "p_sup": 0.30303791778472566,
+        "p_ref": 0.001498859089224425,
+        "p_nei": 0.6954631928432113,
+        "avg_authority": 0.7999999999999999,
+        "num_sources": 6.0
+      },
+      "latency_s": 16.33
+    },
+    {
+      "fever_id": 160961,
+      "claim": "The second oldest association football (soccer) club in Italy is Juventus F.C.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.00043903945933970235,
+        "REFUTED": 0.003797414210790168,
+        "NOT_ENOUGH_INFO": 0.9957635590904635
+      },
+      "features": {
+        "p_sup": 0.00043903945933970235,
+        "p_ref": 0.003797414210790168,
+        "p_nei": 0.9957635590904635,
+        "avg_authority": 0.6333333333333333,
+        "num_sources": 9.0
+      },
+      "latency_s": 12.97
+    },
+    {
+      "fever_id": 151642,
+      "claim": "Folklore excludes proverbs.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 1.6483585175061058e-05,
+        "REFUTED": 0.9206008080686073,
+        "NOT_ENOUGH_INFO": 0.07938268692795938
+      },
+      "features": {
+        "p_sup": 1.6483585175061058e-05,
+        "p_ref": 0.9206008080686073,
+        "p_nei": 0.07938268692795938,
+        "avg_authority": 0.7416666666666667,
+        "num_sources": 12.0
+      },
+      "latency_s": 12.44
+    },
+    {
+      "fever_id": 29361,
+      "claim": "Harry Fraud refused to intern at a recording studio.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 8.330829729175092e-06,
+        "REFUTED": 0.9999348744750022,
+        "NOT_ENOUGH_INFO": 5.6828143215170705e-05
+      },
+      "features": {
+        "p_sup": 8.330829729175092e-06,
+        "p_ref": 0.9999348744750022,
+        "p_nei": 5.6828143215170705e-05,
+        "avg_authority": 0.8,
+        "num_sources": 2.0
+      },
+      "latency_s": 11.95
+    },
+    {
+      "fever_id": 156694,
+      "claim": "South Island is referred to as the \"mainland.\"",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0001630464030313305,
+        "REFUTED": 0.7974753102211102,
+        "NOT_ENOUGH_INFO": 0.20236167183691275
+      },
+      "features": {
+        "p_sup": 0.0001630464030313305,
+        "p_ref": 0.7974753102211102,
+        "p_nei": 0.20236167183691275,
+        "avg_authority": 0.7300000000000001,
+        "num_sources": 5.0
+      },
+      "latency_s": 7.94
+    },
+    {
+      "fever_id": 215230,
+      "claim": "Dreamer (2005 film) was directed by an American director and screenwriter name John Gatins.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0003319921352808056,
+        "REFUTED": 0.328046036880031,
+        "NOT_ENOUGH_INFO": 0.6716219847876345
+      },
+      "features": {
+        "p_sup": 0.0003319921352808056,
+        "p_ref": 0.328046036880031,
+        "p_nei": 0.6716219847876345,
+        "avg_authority": 0.7000000000000001,
+        "num_sources": 7.0
+      },
+      "latency_s": 11.11
+    },
+    {
+      "fever_id": 48230,
+      "claim": "Damon Albarn's debut album was released in 2010.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0006125748450771921,
+        "REFUTED": 0.8707262776114724,
+        "NOT_ENOUGH_INFO": 0.12866114528204145
+      },
+      "features": {
+        "p_sup": 0.0006125748450771921,
+        "p_ref": 0.8707262776114724,
+        "p_nei": 0.12866114528204145,
+        "avg_authority": 0.6875,
+        "num_sources": 8.0
+      },
+      "latency_s": 20.37
+    },
+    {
+      "fever_id": 103785,
+      "claim": "Kaya Scodelario was nominated for two Emmy Award.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.001158191859758517,
+        "REFUTED": 0.0958866447836044,
+        "NOT_ENOUGH_INFO": 0.9029551688581704
+      },
+      "features": {
+        "p_sup": 0.001158191859758517,
+        "p_ref": 0.0958866447836044,
+        "p_nei": 0.9029551688581704,
+        "avg_authority": 0.7,
+        "num_sources": 8.0
+      },
+      "latency_s": 11.29
+    },
+    {
+      "fever_id": 12403,
+      "claim": "The Challenge XXX: Dirty 30 is a contestant in a reality game show.",
+      "gold_label": "REFUTED",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.04984576129707002,
+        "REFUTED": 0.34145778098113094,
+        "NOT_ENOUGH_INFO": 0.6086964424395146
+      },
+      "features": {
+        "p_sup": 0.04984576129707002,
+        "p_ref": 0.34145778098113094,
+        "p_nei": 0.6086964424395146,
+        "avg_authority": 0.6100000000000001,
+        "num_sources": 10.0
+      },
+      "latency_s": 64.4
+    },
+    {
+      "fever_id": 68103,
+      "claim": "Diana, Princess of Wales became known as Lady Shakespeare.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.00016378299819229543,
+        "REFUTED": 0.8969746066464317,
+        "NOT_ENOUGH_INFO": 0.10286159166571449
+      },
+      "features": {
+        "p_sup": 0.00016378299819229543,
+        "p_ref": 0.8969746066464317,
+        "p_nei": 0.10286159166571449,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 28.31
+    },
+    {
+      "fever_id": 164102,
+      "claim": "2014 was when Annie was released.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.30045061831406195,
+        "REFUTED": 0.4000559312513359,
+        "NOT_ENOUGH_INFO": 0.2994934386617387
+      },
+      "features": {
+        "p_sup": 0.30045061831406195,
+        "p_ref": 0.4000559312513359,
+        "p_nei": 0.2994934386617387,
+        "avg_authority": 0.7,
+        "num_sources": 10.0
+      },
+      "latency_s": 34.6
+    },
+    {
+      "fever_id": 125487,
+      "claim": "Part of Dilwale Dulhania Le Jayenge was filmed in Switzerland by a crew of 5.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "NOT_ENOUGH_INFO",
+      "pred_probs": {
+        "SUPPORTED": 0.0027227054771275204,
+        "REFUTED": 0.1158088731359991,
+        "NOT_ENOUGH_INFO": 0.8814684106942472
+      },
+      "features": {
+        "p_sup": 0.0027227054771275204,
+        "p_ref": 0.1158088731359991,
+        "p_nei": 0.8814684106942472,
+        "avg_authority": 0.72,
+        "num_sources": 10.0
+      },
+      "latency_s": 25.58
+    },
+    {
+      "fever_id": 59966,
+      "claim": "Season 2 of Fargo takes place after 1979.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.0018801421299738444,
+        "REFUTED": 0.586383496514625,
+        "NOT_ENOUGH_INFO": 0.4117363496172603
+      },
+      "features": {
+        "p_sup": 0.0018801421299738444,
+        "p_ref": 0.586383496514625,
+        "p_nei": 0.4117363496172603,
+        "avg_authority": 0.7,
+        "num_sources": 9.0
+      },
+      "latency_s": 17.96
+    }
+  ]
+}

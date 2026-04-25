@@ -1,0 +1,162 @@
+{
+  "n_collected": 6,
+  "elapsed_s": 225.6,
+  "results": [
+    {
+      "fever_id": 229305,
+      "claim": "A working animal is incapable of being trained.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.9999790214641935,
+        "REFUTED": 2.0978535806565323e-05
+      },
+      "features": {
+        "p_sup": 0.00015033169529488077,
+        "p_ref": 0.9968144670128822,
+        "p_nei": 0.0030351972354765167,
+        "num_sources": 8.0,
+        "max_p_sup": 0.00037165547837503254,
+        "max_p_ref": 0.9997664093971252,
+        "frac_sup": 0.0,
+        "frac_ref": 1.0,
+        "frac_academic": 0.0,
+        "frac_government": 0.0,
+        "frac_encyclopedia": 1.0,
+        "frac_news": 0.0,
+        "frac_blog": 0.0
+      },
+      "latency_s": 42.45
+    },
+    {
+      "fever_id": 160961,
+      "claim": "The second oldest association football (soccer) club in Italy is Juventus F.C.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.9999986511751837,
+        "REFUTED": 1.3488248162976018e-06
+      },
+      "features": {
+        "p_sup": 0.0010618562628224026,
+        "p_ref": 0.013672172852238873,
+        "p_nei": 0.9852659776806831,
+        "num_sources": 8.0,
+        "max_p_sup": 0.003111268160864711,
+        "max_p_ref": 0.05318307876586914,
+        "frac_sup": 0.0,
+        "frac_ref": 0.0,
+        "frac_academic": 0.0,
+        "frac_government": 0.0,
+        "frac_encyclopedia": 1.0,
+        "frac_news": 0.0,
+        "frac_blog": 0.0
+      },
+      "latency_s": 39.68
+    },
+    {
+      "fever_id": 33273,
+      "claim": "Azithromycin is sold under many trade names, such as Zmax, worldwide.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.999998712554285,
+        "REFUTED": 1.2874457149976887e-06
+      },
+      "features": {
+        "p_sup": 0.0012581390037667006,
+        "p_ref": 0.01207408230038709,
+        "p_nei": 0.9866677820682526,
+        "num_sources": 8.0,
+        "max_p_sup": 0.0019986270926892757,
+        "max_p_ref": 0.03128451853990555,
+        "frac_sup": 0.0,
+        "frac_ref": 0.0,
+        "frac_academic": 0.0,
+        "frac_government": 0.0,
+        "frac_encyclopedia": 1.0,
+        "frac_news": 0.0,
+        "frac_blog": 0.0
+      },
+      "latency_s": 40.01
+    },
+    {
+      "fever_id": 172326,
+      "claim": "Scream 2 was written by a man.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.9999999695956356,
+        "REFUTED": 3.040436432327945e-08
+      },
+      "features": {
+        "p_sup": 0.8509010730776936,
+        "p_ref": 0.0015334470517700538,
+        "p_nei": 0.14756546233547851,
+        "num_sources": 8.0,
+        "max_p_sup": 0.9987126588821411,
+        "max_p_ref": 0.003996875137090683,
+        "frac_sup": 0.875,
+        "frac_ref": 0.0,
+        "frac_academic": 0.0,
+        "frac_government": 0.0,
+        "frac_encyclopedia": 1.0,
+        "frac_news": 0.0,
+        "frac_blog": 0.0
+      },
+      "latency_s": 31.37
+    },
+    {
+      "fever_id": 215510,
+      "claim": "Weekly Idol has a host born in April 1978.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.9999898557399574,
+        "REFUTED": 1.0144260042634954e-05
+      },
+      "features": {
+        "p_sup": 0.0014463439165410819,
+        "p_ref": 0.3148641842562938,
+        "p_nei": 0.6836894857697189,
+        "num_sources": 8.0,
+        "max_p_sup": 0.0032928267028182745,
+        "max_p_ref": 0.95098477602005,
+        "frac_sup": 0.0,
+        "frac_ref": 0.375,
+        "frac_academic": 0.0,
+        "frac_government": 0.0,
+        "frac_encyclopedia": 1.0,
+        "frac_news": 0.0,
+        "frac_blog": 0.0
+      },
+      "latency_s": 35.64
+    },
+    {
+      "fever_id": 16881,
+      "claim": "The Romani people have nationalized.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.9999870225081096,
+        "REFUTED": 1.297749189041596e-05
+      },
+      "features": {
+        "p_sup": 0.0015912393282633275,
+        "p_ref": 0.39359350921586156,
+        "p_nei": 0.6048152602743357,
+        "num_sources": 8.0,
+        "max_p_sup": 0.0032591235358268023,
+        "max_p_ref": 0.9947199821472168,
+        "frac_sup": 0.0,
+        "frac_ref": 0.375,
+        "frac_academic": 0.0,
+        "frac_government": 0.0,
+        "frac_encyclopedia": 1.0,
+        "frac_news": 0.0,
+        "frac_blog": 0.0
+      },
+      "latency_s": 36.43
+    }
+  ]
+}

@@ -1,0 +1,1086 @@
+{
+  "n_collected": 60,
+  "elapsed_s": 632.6,
+  "results": [
+    {
+      "fever_id": 89538,
+      "claim": "Coeliac disease may result in leukemia.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5945587577057255,
+        "REFUTED": 0.4054412422942745
+      },
+      "features": {
+        "p_sup": 0.001863147612311877,
+        "p_ref": 0.0011459086235845461,
+        "p_nei": 0.9969909191131592,
+        "avg_authority": 0.9,
+        "num_sources": 2.0
+      },
+      "latency_s": 19.94
+    },
+    {
+      "fever_id": 121486,
+      "claim": "The Crips had an estimated 30,000 to 35,000 members in Baltimore.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6798346042633057,
+        "REFUTED": 0.32016539573669434
+      },
+      "features": {
+        "p_sup": 0.0,
+        "p_ref": 0.0,
+        "p_nei": 1.0,
+        "avg_authority": 0.8166666666666668,
+        "num_sources": 3.0
+      },
+      "latency_s": 13.3
+    },
+    {
+      "fever_id": 147627,
+      "claim": "Jack Dylan Grazer is a child of two people.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.8116095783056256,
+        "REFUTED": 0.18839042169437442
+      },
+      "features": {
+        "p_sup": 0.43367200668128036,
+        "p_ref": 0.005055587101762868,
+        "p_nei": 0.5612724344685392,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 12.77
+    },
+    {
+      "fever_id": 106854,
+      "claim": "Underdog was funded by a Belgian film director.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5902200585472549,
+        "REFUTED": 0.4097799414527451
+      },
+      "features": {
+        "p_sup": 0.00021089532861619126,
+        "p_ref": 0.015267677199361578,
+        "p_nei": 0.984521416255406,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 10.25
+    },
+    {
+      "fever_id": 16880,
+      "claim": "The Romani people have migrated.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.927303146637067,
+        "REFUTED": 0.072696853362933
+      },
+      "features": {
+        "p_sup": 0.6326424170942868,
+        "p_ref": 0.0002742420662851895,
+        "p_nei": 0.36708333275883515,
+        "avg_authority": 0.85,
+        "num_sources": 5.0
+      },
+      "latency_s": 13.34
+    },
+    {
+      "fever_id": 159704,
+      "claim": "Edgar Wright is only a songwriter.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4392387009120762,
+        "REFUTED": 0.5607612990879238
+      },
+      "features": {
+        "p_sup": 0.1513705551624298,
+        "p_ref": 0.535467267036438,
+        "p_nei": 0.3131621778011322,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 7.14
+    },
+    {
+      "fever_id": 96184,
+      "claim": "DodgeBall: A True Underdog Story is a sports comedy theater play.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4845425486564636,
+        "REFUTED": 0.5154574513435364
+      },
+      "features": {
+        "p_sup": 7.96658988942259e-05,
+        "p_ref": 0.48511844873428345,
+        "p_nei": 0.5148018505424261,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 9.01
+    },
+    {
+      "fever_id": 124355,
+      "claim": "Alexandra Daddario was not born on March 16, 1986.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.48467157735441857,
+        "REFUTED": 0.5153284226455814
+      },
+      "features": {
+        "p_sup": 0.00044160153151356744,
+        "p_ref": 0.4851980635098049,
+        "p_nei": 0.5143603588063602,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 8.29
+    },
+    {
+      "fever_id": 120461,
+      "claim": "Global warming is expected to be greatest in the Caribbean.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6816057955740155,
+        "REFUTED": 0.3183942044259845
+      },
+      "features": {
+        "p_sup": 6.328574818326159e-05,
+        "p_ref": 0.00017398474058912444,
+        "p_nei": 0.9997627337773641,
+        "avg_authority": 0.9,
+        "num_sources": 3.0
+      },
+      "latency_s": 11.61
+    },
+    {
+      "fever_id": 50313,
+      "claim": "The Challenge XXX: Dirty 30 is a season in America's Next Top Model.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.46330875158309937,
+        "REFUTED": 0.5366912484169006
+      },
+      "features": {
+        "p_sup": 0.0038331656251102686,
+        "p_ref": 0.16395516693592072,
+        "p_nei": 0.8322116732597351,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 9.51
+    },
+    {
+      "fever_id": 7436,
+      "claim": "Simon Pegg was born on February 14th, 1860.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4846526230768151,
+        "REFUTED": 0.5153473769231849
+      },
+      "features": {
+        "p_sup": 0.0002022958152727889,
+        "p_ref": 0.48485273803983414,
+        "p_nei": 0.5149449604762985,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 9.9
+    },
+    {
+      "fever_id": 214270,
+      "claim": "DJ Quik was born on July 4th, 1998.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5069011600882161,
+        "REFUTED": 0.49309883991178394
+      },
+      "features": {
+        "p_sup": 0.00027830520910876135,
+        "p_ref": 0.38692861965724396,
+        "p_nei": 0.61279305432524,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 13.31
+    },
+    {
+      "fever_id": 151083,
+      "claim": "A subsidiary of Walt Disney Studios distributed The Mighty Ducks.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5932273445495172,
+        "REFUTED": 0.40677265545048286
+      },
+      "features": {
+        "p_sup": 0.004123896418604999,
+        "p_ref": 0.0004331120508140884,
+        "p_nei": 0.9954429604113102,
+        "avg_authority": 0.8,
+        "num_sources": 2.0
+      },
+      "latency_s": 10.65
+    },
+    {
+      "fever_id": 4868,
+      "claim": "Shannon Lee was born in 1969 and is a Baby Boomer.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6808833682800343,
+        "REFUTED": 0.3191166317199657
+      },
+      "features": {
+        "p_sup": 0.0005903170578058739,
+        "p_ref": 0.00297589716501534,
+        "p_nei": 0.9964338136169146,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 11.67
+    },
+    {
+      "fever_id": 111590,
+      "claim": "Marco Polo traveled to medieval China.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7954022406846619,
+        "REFUTED": 0.20459775931533813
+      },
+      "features": {
+        "p_sup": 0.36811407908516114,
+        "p_ref": 0.0007021743123296579,
+        "p_nei": 0.6311837538795652,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 12.38
+    },
+    {
+      "fever_id": 44754,
+      "claim": "Bret Easton Ellis wrote the screenplay for The Canyons and he was criticized.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49357838947837385,
+        "REFUTED": 0.5064216105216262
+      },
+      "features": {
+        "p_sup": 0.0015968744410201907,
+        "p_ref": 0.026275914162397385,
+        "p_nei": 0.9721271991729736,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 7.37
+    },
+    {
+      "fever_id": 223672,
+      "claim": "Ludwig van Beethoven was born in Bonn, in present day Germany.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.8067906378687824,
+        "REFUTED": 0.1932093621312177
+      },
+      "features": {
+        "p_sup": 0.4124266858660739,
+        "p_ref": 0.001365335581863721,
+        "p_nei": 0.5862080258018566,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 9.42
+    },
+    {
+      "fever_id": 75778,
+      "claim": "Brown University's main campus is located in the College Hill Historic District of Providence.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4990387558937073,
+        "REFUTED": 0.5009612441062927
+      },
+      "features": {
+        "p_sup": 0.00041780507308430964,
+        "p_ref": 0.00010037054744316264,
+        "p_nei": 0.9994818568229675,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.29
+    },
+    {
+      "fever_id": 119358,
+      "claim": "A Good Day to Die Hard is the third film of the Die Hard franchise.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5920698046684265,
+        "REFUTED": 0.4079301953315735
+      },
+      "features": {
+        "p_sup": 0.003833062507744347,
+        "p_ref": 0.013328105743442262,
+        "p_nei": 0.9828388265201023,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 9.52
+    },
+    {
+      "fever_id": 166475,
+      "claim": "Roswell was by Jason Katims.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.48449899302426,
+        "REFUTED": 0.51550100697574
+      },
+      "features": {
+        "p_sup": 7.112751107862485e-05,
+        "p_ref": 0.4852951066834586,
+        "p_nei": 0.5146337880204166,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 11.87
+    },
+    {
+      "fever_id": 186996,
+      "claim": "Bermuda Triangle is also known by another name.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5888842168782885,
+        "REFUTED": 0.41111578312171154
+      },
+      "features": {
+        "p_sup": 0.1684455524597849,
+        "p_ref": 0.3228515748200672,
+        "p_nei": 0.5087029184613909,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 8.7
+    },
+    {
+      "fever_id": 59862,
+      "claim": "1990 was the year Emma Watson was born.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6150059287251809,
+        "REFUTED": 0.3849940712748191
+      },
+      "features": {
+        "p_sup": 0.0007477699672443055,
+        "p_ref": 0.3220987443039018,
+        "p_nei": 0.6771534951052295,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 10.68
+    },
+    {
+      "fever_id": 204025,
+      "claim": "Down with Love is a comedy.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7628252392586286,
+        "REFUTED": 0.2371747607413715
+      },
+      "features": {
+        "p_sup": 0.48553508009229385,
+        "p_ref": 5.44314572055425e-05,
+        "p_nei": 0.5144104783431561,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 8.98
+    },
+    {
+      "fever_id": 118442,
+      "claim": "Jennifer Lopez was only married once.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5936874924208967,
+        "REFUTED": 0.40631250757910337
+      },
+      "features": {
+        "p_sup": 0.0007870850452621068,
+        "p_ref": 0.0004862635995128325,
+        "p_nei": 0.998726669379643,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 8.91
+    },
+    {
+      "fever_id": 174584,
+      "claim": "Artpop was reviewed by music judges.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49907785654067993,
+        "REFUTED": 0.5009221434593201
+      },
+      "features": {
+        "p_sup": 0.000777489913161844,
+        "p_ref": 0.000572758901398629,
+        "p_nei": 0.9986497759819031,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 7.98
+    },
+    {
+      "fever_id": 185778,
+      "claim": "The latest ceremony of the Logie Awards was broadcast live on a network.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49720650911331177,
+        "REFUTED": 0.5027934908866882
+      },
+      "features": {
+        "p_sup": 0.002379734069108963,
+        "p_ref": 0.017113270238041878,
+        "p_nei": 0.9805068969726562,
+        "avg_authority": 0.9,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.25
+    },
+    {
+      "fever_id": 10082,
+      "claim": "Harris Jayaraj is Indian.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49976807832717896,
+        "REFUTED": 0.500231921672821
+      },
+      "features": {
+        "p_sup": 0.000365062354831025,
+        "p_ref": 0.002215021988376975,
+        "p_nei": 0.9974199533462524,
+        "avg_authority": 0.9,
+        "num_sources": 1.0
+      },
+      "latency_s": 9.27
+    },
+    {
+      "fever_id": 129442,
+      "claim": "Craig David has avoided performing popular music his entire life.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.41638439893722534,
+        "REFUTED": 0.5836156010627747
+      },
+      "features": {
+        "p_sup": 0.0012141978368163109,
+        "p_ref": 0.36923396587371826,
+        "p_nei": 0.6295518279075623,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 9.09
+    },
+    {
+      "fever_id": 26947,
+      "claim": "Battle of the Bastards had a viewership of 7.66 million in its initial broadcast.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5001222938262733,
+        "REFUTED": 0.49987770617372673
+      },
+      "features": {
+        "p_sup": 0.0,
+        "p_ref": 0.0,
+        "p_nei": 1.0,
+        "avg_authority": 0.9,
+        "num_sources": 1.0
+      },
+      "latency_s": 7.99
+    },
+    {
+      "fever_id": 156340,
+      "claim": "Billboard Dad was released in April of 1998.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4747910060050784,
+        "REFUTED": 0.5252089939949216
+      },
+      "features": {
+        "p_sup": 0.0008688874559343925,
+        "p_ref": 0.5295751801558903,
+        "p_nei": 0.4695559140960021,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 12.59
+    },
+    {
+      "fever_id": 191875,
+      "claim": "Padua is the capital of the province of Quebec.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.2984034000875592,
+        "REFUTED": 0.7015965999124407
+      },
+      "features": {
+        "p_sup": 0.00631370535120368,
+        "p_ref": 0.9482148885726929,
+        "p_nei": 0.04547141492366791,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 10.96
+    },
+    {
+      "fever_id": 221140,
+      "claim": "Ted Cruz has served as the junior United States Senator from Texas since 2013 until 2015.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4992382526397705,
+        "REFUTED": 0.5007617473602295
+      },
+      "features": {
+        "p_sup": 0.001493231044150889,
+        "p_ref": 0.001148698851466179,
+        "p_nei": 0.9973580241203308,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 10.11
+    },
+    {
+      "fever_id": 137963,
+      "claim": "The human brain lacks a cerebellum.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4634605646133423,
+        "REFUTED": 0.5365394353866577
+      },
+      "features": {
+        "p_sup": 0.00018428293710798555,
+        "p_ref": 0.9983865528736474,
+        "p_nei": 0.0014291682125745727,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 13.17
+    },
+    {
+      "fever_id": 150258,
+      "claim": "Maria Theresa's father was born in 1740.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4665392796236491,
+        "REFUTED": 0.5334607203763508
+      },
+      "features": {
+        "p_sup": 0.0017713359091430902,
+        "p_ref": 0.5676798296826226,
+        "p_nei": 0.4305488228797913,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 11.2
+    },
+    {
+      "fever_id": 151483,
+      "claim": "Roberto Orci worked with others.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.8809301585305541,
+        "REFUTED": 0.11906984146944588
+      },
+      "features": {
+        "p_sup": 0.9977902872221811,
+        "p_ref": 0.0004098069953865239,
+        "p_nei": 0.0017999337121312106,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 10.46
+    },
+    {
+      "fever_id": 212312,
+      "claim": "Mary-Kate Olsen and Ashley Olsen have only acted well into their adult lives.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6879415512084961,
+        "REFUTED": 0.3120584487915039
+      },
+      "features": {
+        "p_sup": 0.02321976871818912,
+        "p_ref": 0.0003012291456297116,
+        "p_nei": 0.976478961049294,
+        "avg_authority": 0.8166666666666668,
+        "num_sources": 3.0
+      },
+      "latency_s": 9.19
+    },
+    {
+      "fever_id": 147229,
+      "claim": "Steve Wozniak was born before the invention of a microcomputer.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5641551613807678,
+        "REFUTED": 0.4358448386192322
+      },
+      "features": {
+        "p_sup": 0.1768021434545517,
+        "p_ref": 0.02770884335041046,
+        "p_nei": 0.7954890131950378,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.57
+    },
+    {
+      "fever_id": 107699,
+      "claim": "Floyd Mayweather Jr. is incapable of boxing.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.36844911073299913,
+        "REFUTED": 0.6315508892670009
+      },
+      "features": {
+        "p_sup": 8.467787730267212e-05,
+        "p_ref": 0.9997808721757705,
+        "p_nei": 0.0001344679448295445,
+        "avg_authority": 0.7749999999999999,
+        "num_sources": 2.0
+      },
+      "latency_s": 12.38
+    },
+    {
+      "fever_id": 220251,
+      "claim": "Aristocracy is a term that comes from Greek.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7626966834068298,
+        "REFUTED": 0.23730331659317017
+      },
+      "features": {
+        "p_sup": 0.4862515216294144,
+        "p_ref": 0.002120950591883489,
+        "p_nei": 0.5116275307040529,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 13.52
+    },
+    {
+      "fever_id": 94019,
+      "claim": "Atlanta metropolitan area is located in north Georgia.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7792485240213793,
+        "REFUTED": 0.22075147597862071
+      },
+      "features": {
+        "p_sup": 0.308597838418242,
+        "p_ref": 0.0003563044801407125,
+        "p_nei": 0.691045825914392,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 13.02
+    },
+    {
+      "fever_id": 175464,
+      "claim": "Christian Gottlob Neefe died in February 1798.",
+      "gold_label": "REFUTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5001222938262733,
+        "REFUTED": 0.49987770617372673
+      },
+      "features": {
+        "p_sup": 0.0,
+        "p_ref": 0.0,
+        "p_nei": 1.0,
+        "avg_authority": 0.9,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.51
+    },
+    {
+      "fever_id": 22371,
+      "claim": "Veep has no multiple seasons.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4787653399249709,
+        "REFUTED": 0.5212346600750292
+      },
+      "features": {
+        "p_sup": 0.00021012866969353388,
+        "p_ref": 0.5108438730239868,
+        "p_nei": 0.4889460077509284,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 11.77
+    },
+    {
+      "fever_id": 192789,
+      "claim": "A staging area is only an unused piece of land.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4853300894895223,
+        "REFUTED": 0.5146699105104777
+      },
+      "features": {
+        "p_sup": 0.001177737204956689,
+        "p_ref": 0.4836129069328308,
+        "p_nei": 0.5152093471160957,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 10.29
+    },
+    {
+      "fever_id": 155185,
+      "claim": "Brazzers is a company based in Montreal, Canada.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6150980408460486,
+        "REFUTED": 0.3849019591539514
+      },
+      "features": {
+        "p_sup": 0.000587789527418529,
+        "p_ref": 0.31415287235499906,
+        "p_nei": 0.6852593694110305,
+        "avg_authority": 0.8166666666666668,
+        "num_sources": 3.0
+      },
+      "latency_s": 11.96
+    },
+    {
+      "fever_id": 26501,
+      "claim": "Liverpool was the town where Queen formed.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49853278700909653,
+        "REFUTED": 0.5014672129909035
+      },
+      "features": {
+        "p_sup": 0.00027245789533481,
+        "p_ref": 0.0020695042330771685,
+        "p_nei": 0.9976580142974854,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 9.07
+    },
+    {
+      "fever_id": 22092,
+      "claim": "Meteora is an album by Linkin Park.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7871279589610075,
+        "REFUTED": 0.21287204103899246
+      },
+      "features": {
+        "p_sup": 0.3416455457241236,
+        "p_ref": 0.0012297201984828071,
+        "p_nei": 0.6571247341035275,
+        "avg_authority": 0.8166666666666668,
+        "num_sources": 3.0
+      },
+      "latency_s": 19.04
+    },
+    {
+      "fever_id": 90220,
+      "claim": "Matt Bomer has a middle name.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5943165598606038,
+        "REFUTED": 0.40568344013939617
+      },
+      "features": {
+        "p_sup": 0.0006703189574182034,
+        "p_ref": 0.00011484331480460241,
+        "p_nei": 0.9992147982120514,
+        "avg_authority": 0.9,
+        "num_sources": 2.0
+      },
+      "latency_s": 8.57
+    },
+    {
+      "fever_id": 38288,
+      "claim": "You Belong with Me was the opening number in Taylor Swift's birthday party.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4221495562151207,
+        "REFUTED": 0.5778504437848794
+      },
+      "features": {
+        "p_sup": 0.0024240787872778515,
+        "p_ref": 0.7670433827808925,
+        "p_nei": 0.23053252143519268,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 9.64
+    },
+    {
+      "fever_id": 194434,
+      "claim": "The Indiana Pacers were first established in Portugal.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.377215523206725,
+        "REFUTED": 0.622784476793275
+      },
+      "features": {
+        "p_sup": 0.0003389111258521942,
+        "p_ref": 0.9697803616523742,
+        "p_nei": 0.02988076561263629,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 11.57
+    },
+    {
+      "fever_id": 58607,
+      "claim": "Hourglass was James Taylor's first album in 6 years.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4842609763145447,
+        "REFUTED": 0.5157390236854553
+      },
+      "features": {
+        "p_sup": 0.0025098025798797607,
+        "p_ref": 0.06899019330739975,
+        "p_nei": 0.9285000562667847,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.18
+    },
+    {
+      "fever_id": 179015,
+      "claim": "Steve Ditko was only ever mentored by Jack Kirby.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.6811456680297852,
+        "REFUTED": 0.31885433197021484
+      },
+      "features": {
+        "p_sup": 0.0005048665761418271,
+        "p_ref": 0.0014925131295315639,
+        "p_nei": 0.9980026359828014,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 12.29
+    },
+    {
+      "fever_id": 149902,
+      "claim": "Hourglass is performed by an Australian singer-songwriter.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.43534502001673103,
+        "REFUTED": 0.564654979983269
+      },
+      "features": {
+        "p_sup": 0.0015427933540195227,
+        "p_ref": 0.28438442945480347,
+        "p_nei": 0.7140727043151855,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 7.99
+    },
+    {
+      "fever_id": 204330,
+      "claim": "The Cretaceous is yet to end.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4636153302421969,
+        "REFUTED": 0.5363846697578031
+      },
+      "features": {
+        "p_sup": 0.000296790307367941,
+        "p_ref": 0.9979025136749701,
+        "p_nei": 0.0018007234524153525,
+        "avg_authority": 0.8833333333333333,
+        "num_sources": 3.0
+      },
+      "latency_s": 13.85
+    },
+    {
+      "fever_id": 13226,
+      "claim": "Color of Night soared at the box office.",
+      "gold_label": "REFUTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.28672798196840177,
+        "REFUTED": 0.7132720180315982
+      },
+      "features": {
+        "p_sup": 0.0002853639598470181,
+        "p_ref": 0.9995602965354919,
+        "p_nei": 0.00015437188267242163,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.14
+    },
+    {
+      "fever_id": 20783,
+      "claim": "John S. McCain Jr. got a degree from the U.S. Naval Academy.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.7625532491156422,
+        "REFUTED": 0.23744675088435788
+      },
+      "features": {
+        "p_sup": 0.4846291507993426,
+        "p_ref": 8.621825005060859e-05,
+        "p_nei": 0.5152846515045634,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 7.68
+    },
+    {
+      "fever_id": 60794,
+      "claim": "Shawn Carlson is American and German.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.49188320314536105,
+        "REFUTED": 0.508116796854639
+      },
+      "features": {
+        "p_sup": 0.0007860850309953094,
+        "p_ref": 0.03771716356277466,
+        "p_nei": 0.9614967107772827,
+        "avg_authority": 0.9,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.28
+    },
+    {
+      "fever_id": 202748,
+      "claim": "The Chaperone (film) is an American comedy silent film.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5,
+        "REFUTED": 0.5
+      },
+      "features": {
+        "p_sup": 0.0,
+        "p_ref": 0.0,
+        "p_nei": 1.0,
+        "avg_authority": 0.0,
+        "num_sources": 0
+      },
+      "latency_s": 4.9
+    },
+    {
+      "fever_id": 148077,
+      "claim": "Richard Dawson was born in England on November 20th, 1932 at ten o'clock at in the morning.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "SUPPORTED",
+      "pred_probs": {
+        "SUPPORTED": 0.5934850573539734,
+        "REFUTED": 0.4065149426460266
+      },
+      "features": {
+        "p_sup": 0.0,
+        "p_ref": 0.0,
+        "p_nei": 1.0,
+        "avg_authority": 0.875,
+        "num_sources": 2.0
+      },
+      "latency_s": 9.54
+    },
+    {
+      "fever_id": 118333,
+      "claim": "The Bassoon King is based in reality.",
+      "gold_label": "SUPPORTED",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4972147791747683,
+        "REFUTED": 0.5027852208252317
+      },
+      "features": {
+        "p_sup": 0.004156554467044771,
+        "p_ref": 0.4392750343540683,
+        "p_nei": 0.5565683580935001,
+        "avg_authority": 0.9,
+        "num_sources": 2.0
+      },
+      "latency_s": 18.21
+    },
+    {
+      "fever_id": 169310,
+      "claim": "Hammer Film Productions produced The Woman in Black in Canada.",
+      "gold_label": "NOT_ENOUGH_INFO",
+      "predicted_label": "REFUTED",
+      "pred_probs": {
+        "SUPPORTED": 0.4920574426651001,
+        "REFUTED": 0.5079425573348999
+      },
+      "features": {
+        "p_sup": 0.0012231681030243635,
+        "p_ref": 0.03230958431959152,
+        "p_nei": 0.9664672613143921,
+        "avg_authority": 0.85,
+        "num_sources": 1.0
+      },
+      "latency_s": 8.29
+    }
+  ]
+}
