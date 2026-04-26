@@ -1,8 +1,12 @@
 """Generate a step-by-step protocol grounded in real published methodology.
 
 Pulls candidate protocols from protocols.io / bio-protocol / Nature Protocols /
-JOVE / OpenWetWare via Exa, then has the LLM synthesize a methodology that cites
-these references inline.
+JOVE / OpenWetWare via Exa, plus verbatim methods excerpts from Europe PMC.
+
+The LLM is required to:
+  - quote a verbatim source_excerpt for methods-heavy steps
+  - list adaptations explicitly (parameter changes vs. the source)
+  - cite 2–4 grounded refs per methods step (composite citation)
 """
 from app.llm import chat_json
 from app.logging_utils import log
@@ -27,18 +31,30 @@ REAL PUBLISHED PROTOCOL REFERENCES (you MUST cite these — do not invent method
 
 CITATION RULES — these are mandatory:
 - For EACH step, look at the references above and decide which (if any) is most relevant.
-- A reference is "relevant" if it covers the same intervention class (e.g. "trehalose
-  cryopreservation"), or the same model system, or the same readout — not just a vague
-  topical match. Surface-level topical match counts.
+- For methods-heavy steps (centrifugation, lysis, qPCR, fixation, staining, electroporation,
+  cryopreservation, cell culture handling, etc.) cite 2–4 references that all contribute
+  relevant detail. Real wet-lab protocols always carry composite citation (a technique sketch
+  appears in multiple methods papers; cite the ones that match your conditions).
+- A reference is "relevant" if it covers the same intervention class, the same model system,
+  or the same readout — not just a vague topical match.
 - If at least one reference is relevant, you MUST list its index in `grounded_refs` AND
   reference it inline in the description like "(ref 2)" or "(refs 1, 3)".
-- If literally none of the references are relevant to a step (e.g. a generic centrifugation
-  step), leave `grounded_refs` empty. Do NOT fabricate citations.
-- At the end, AT LEAST half of the steps should have at least one ref unless the references
-  truly do not cover this experiment type.
+- If literally none of the references are relevant to a step (e.g. a generic preparation),
+  leave `grounded_refs` empty. Do NOT fabricate citations.
+
+VERBATIM-EXCERPT RULES — these are also mandatory:
+- For each methods-heavy step, pick the SINGLE most relevant reference and copy a verbatim
+  sentence (≤ 350 chars) from its EXCERPT/METHODS section into `source_excerpt`. Set
+  `source_ref_index` to that reference's 1-based index.
+- For setup / generic steps where no excerpt fits, set `source_excerpt: ""` and `source_ref_index: null`.
+- In `adaptations`, list every parameter you changed vs. the verbatim source ("Used 10% w/v
+  trehalose instead of 5% in the source", "Substituted HeLa for Jurkat", "Reduced spin time
+  to 5 min from 10 min"). Empty list if step is verbatim or generic.
 
 Write a complete protocol the lab can follow. Be specific:
 - Real concentrations (e.g. "10% w/v trehalose in 90% FBS / 5% DMSO"), volumes, temperatures, incubation times
+- Centrifugation in × g (with rotor type), not RPM
+- Buffer pH inside the buffer's useful range
 - Realistic timing per step
 - Names the critical parameters that, if wrong, will sink the experiment
 
@@ -51,7 +67,10 @@ Return ONLY valid JSON in this shape:
       "description": "<2-4 sentences with concrete reagents, volumes, conditions, and inline ref citations like (ref 1) when applicable>",
       "duration_minutes": <int or null>,
       "critical_parameters": ["<parameter that must be controlled>", "..."],
-      "grounded_refs": [<reference indices cited in this step's description>]
+      "grounded_refs": [<reference indices cited in this step's description>],
+      "source_excerpt": "<verbatim ≤350-char quote from the source ref's excerpt/methods, or empty>",
+      "source_ref_index": <1-based ref index the excerpt was lifted from, or null>,
+      "adaptations": ["<parameter change vs. source>", "..."]
     }}
   ]
 }}
@@ -62,13 +81,20 @@ Aim for 6-12 steps. The first step should be preparation/setup; the last should 
 
 def _format_refs(refs: list[dict]) -> str:
     if not refs:
-        return "  [No published protocol references retrieved — write a generic methodology and leave grounded_refs empty.]"
-    return "\n".join(
-        f"  [{i+1}] {r['source']}: {r['title']}\n"
-        f"      URL: {r['url']}\n"
-        f"      EXCERPT: {r['snippet'][:300]}"
-        for i, r in enumerate(refs)
-    )
+        return "  [No published protocol references retrieved — write a generic methodology and leave grounded_refs / source_excerpt / source_ref_index empty.]"
+    lines = []
+    for i, r in enumerate(refs):
+        body = r.get("methods_excerpt") or r.get("snippet") or ""
+        body = body[:1200]
+        line = (
+            f"  [{i+1}] {r.get('source','other')}: {r.get('title','(untitled)')}\n"
+            f"      URL: {r.get('url','')}\n"
+        )
+        if r.get("doi"):
+            line += f"      DOI: {r['doi']}\n"
+        line += f"      EXCERPT: {body}"
+        lines.append(line)
+    return "\n".join(lines)
 
 
 def synthesize_protocol(hypothesis: str, parsed: dict, references: list[dict] | None = None) -> dict:
@@ -98,7 +124,7 @@ def synthesize_protocol(hypothesis: str, parsed: dict, references: list[dict] | 
     for i, s in enumerate(raw_steps, 1):
         if not isinstance(s, dict):
             continue
-        grounded_idxs = []
+        grounded_idxs: list[int] = []
         for r in (s.get("grounded_refs") or []):
             try:
                 ri = int(r)
@@ -106,6 +132,25 @@ def synthesize_protocol(hypothesis: str, parsed: dict, references: list[dict] | 
                     grounded_idxs.append(ri)
             except (TypeError, ValueError):
                 continue
+
+        # source_excerpt + source_ref_index
+        excerpt = str(s.get("source_excerpt", "") or "").strip()
+        if len(excerpt) > 350:
+            excerpt = excerpt[:347].rstrip() + "…"
+        sri_raw = s.get("source_ref_index")
+        source_ref_index: int | None = None
+        try:
+            if sri_raw is not None:
+                v = int(sri_raw)
+                if 1 <= v <= len(refs):
+                    source_ref_index = v
+        except (TypeError, ValueError):
+            source_ref_index = None
+        if not excerpt:
+            source_ref_index = None
+
+        adaptations = [str(a).strip() for a in (s.get("adaptations") or []) if str(a).strip()]
+
         steps.append({
             "step": int(s.get("step", i)),
             "title": str(s.get("title", "")).strip() or f"Step {i}",
@@ -113,7 +158,12 @@ def synthesize_protocol(hypothesis: str, parsed: dict, references: list[dict] | 
             "duration_minutes": s.get("duration_minutes") if isinstance(s.get("duration_minutes"), int) else None,
             "critical_parameters": [str(p) for p in (s.get("critical_parameters") or []) if str(p).strip()],
             "grounded_refs": grounded_idxs,
+            "source_excerpt": excerpt,
+            "source_ref_index": source_ref_index,
+            "adaptations": adaptations,
         })
 
-    log("protocol", f"→ {len(steps)} steps | {sum(1 for s in steps if s['grounded_refs'])} cite a real ref")
+    cited = sum(1 for s in steps if s["grounded_refs"])
+    excerpted = sum(1 for s in steps if s["source_excerpt"])
+    log("protocol", f"→ {len(steps)} steps | {cited} cite refs | {excerpted} carry verbatim excerpt")
     return {"steps": steps, "references": refs}
