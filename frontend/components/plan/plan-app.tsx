@@ -6,13 +6,19 @@ import {
   Sparkles, Loader2, AlertCircle, ArrowRight, FlaskConical,
   ExternalLink, CheckCircle2, AlertTriangle, FileText, ShoppingCart,
   CalendarClock, Target, MessageSquarePlus, X, BookOpen, Zap,
-  ShieldCheck, Database,
+  ShieldCheck, Database, Compass, Microscope, Activity, Quote,
+  ListChecks, Search,
 } from 'lucide-react'
+import Link from 'next/link'
 import Nav from '@/components/nav'
 import { cn } from '@/lib/utils'
 import { LiveDot } from '@/components/ui/primitives'
+import { OrderListModal } from '@/components/plan/order-list-modal'
 import type {
   ExperimentPlan, NoveltySignal, PlanSection, FeedbackPayload,
+  AxisClaim, GradeCertainty, FeasibilityFlag, ClaimAxis,
+  ComplianceBadge, EffectSizeHistogram, RealismFlag, RealismSeverity,
+  StudyDesignSynopsis,
 } from '@/lib/plan-types'
 
 const API_URL = 'http://127.0.0.1:8000'
@@ -28,16 +34,20 @@ const sampleHypotheses: { label: string; value: string }[] = [
     value: 'Introducing Sporomusa ovata into a bioelectrochemical system at a cathode potential of -400mV vs SHE will fix CO2 into acetate at a rate of at least 150 mmol/L/day, outperforming current biocatalytic carbon capture benchmarks by at least 20%.' },
 ]
 
-type TabKey = 'overview' | 'qc' | 'protocol' | 'materials' | 'timeline' | 'budget' | 'validation'
+type TabKey =
+  | 'overview' | 'trace' | 'qc' | 'feasibility' | 'protocol'
+  | 'materials' | 'timeline' | 'budget' | 'validation'
 
 const tabOrder: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { key: 'overview',   label: 'Overview',   icon: FileText },
-  { key: 'qc',         label: 'Lit QC',     icon: BookOpen },
-  { key: 'protocol',   label: 'Protocol',   icon: FlaskConical },
-  { key: 'materials',  label: 'Materials',  icon: ShoppingCart },
-  { key: 'timeline',   label: 'Timeline',   icon: CalendarClock },
-  { key: 'budget',     label: 'Budget',     icon: ShoppingCart },
-  { key: 'validation', label: 'Validation', icon: Target },
+  { key: 'overview',    label: 'Overview',         icon: FileText },
+  { key: 'trace',       label: 'Hypothesis Trace', icon: Compass },
+  { key: 'qc',          label: 'Lit QC',           icon: BookOpen },
+  { key: 'feasibility', label: 'Feasibility',      icon: ShieldCheck },
+  { key: 'protocol',    label: 'Protocol',         icon: FlaskConical },
+  { key: 'materials',   label: 'Materials',        icon: ShoppingCart },
+  { key: 'timeline',    label: 'Timeline',         icon: CalendarClock },
+  { key: 'budget',      label: 'Budget',           icon: ShoppingCart },
+  { key: 'validation',  label: 'Validation',       icon: Target },
 ]
 
 const dataSources = [
@@ -219,6 +229,16 @@ export default function PlanApp() {
               className="mt-16"
             >
               <PlanHeader plan={plan} />
+              {plan.hypothesis_trace?.weakest_axis_callout && (
+                <WeakestAxisCallout
+                  callout={plan.hypothesis_trace.weakest_axis_callout}
+                  certainty={plan.hypothesis_trace.overall_certainty}
+                  onClick={() => setTab('trace')}
+                />
+              )}
+              {plan.synopsis && plan.synopsis.rows && plan.synopsis.rows.length > 0 && (
+                <SynopsisCard synopsis={plan.synopsis} />
+              )}
               <Tabs tab={tab} onChange={setTab} />
 
               <div className="mt-6">
@@ -228,13 +248,15 @@ export default function PlanApp() {
                     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.28, ease: 'easeOut' }}
                   >
-                    {tab === 'overview'   && <OverviewPanel   plan={plan} onCorrect={(s, o) => setFeedback({ section: s, original: o })} />}
-                    {tab === 'qc'         && <QCPanel         plan={plan} onCorrect={(o) => setFeedback({ section: 'literature_qc', original: o })} />}
-                    {tab === 'protocol'   && <ProtocolPanel   plan={plan} onCorrect={(o) => setFeedback({ section: 'protocol',      original: o })} />}
-                    {tab === 'materials'  && <MaterialsPanel  plan={plan} onCorrect={(o) => setFeedback({ section: 'materials',     original: o })} />}
-                    {tab === 'timeline'   && <TimelinePanel   plan={plan} onCorrect={(o) => setFeedback({ section: 'timeline',      original: o })} />}
-                    {tab === 'budget'     && <BudgetPanel     plan={plan} onCorrect={(o) => setFeedback({ section: 'budget',        original: o })} />}
-                    {tab === 'validation' && <ValidationPanel plan={plan} onCorrect={(o) => setFeedback({ section: 'validation',    original: o })} />}
+                    {tab === 'overview'    && <OverviewPanel    plan={plan} onCorrect={(s, o) => setFeedback({ section: s, original: o })} />}
+                    {tab === 'trace'       && <HypothesisTracePanel plan={plan} />}
+                    {tab === 'qc'          && <QCPanel          plan={plan} onCorrect={(o) => setFeedback({ section: 'literature_qc', original: o })} />}
+                    {tab === 'feasibility' && <FeasibilityPanel plan={plan} />}
+                    {tab === 'protocol'    && <ProtocolPanel    plan={plan} onCorrect={(o) => setFeedback({ section: 'protocol',      original: o })} />}
+                    {tab === 'materials'   && <MaterialsPanel   plan={plan} onCorrect={(o) => setFeedback({ section: 'materials',     original: o })} />}
+                    {tab === 'timeline'    && <TimelinePanel    plan={plan} onCorrect={(o) => setFeedback({ section: 'timeline',      original: o })} />}
+                    {tab === 'budget'      && <BudgetPanel      plan={plan} onCorrect={(o) => setFeedback({ section: 'budget',        original: o })} />}
+                    {tab === 'validation'  && <ValidationPanel  plan={plan} onCorrect={(o) => setFeedback({ section: 'validation',    original: o })} />}
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -268,8 +290,21 @@ export default function PlanApp() {
             </div>
             <div className="mt-6 grid gap-3 text-center sm:grid-cols-3">
               <TrustCard icon={Database}    label="Real catalog #s" value="from supplier product pages" />
-              <TrustCard icon={ShieldCheck} label="Cited protocols" value="protocols.io · Nature Protocols" />
-              <TrustCard icon={Zap}         label="One-click verify" value="every link goes to the real page" />
+              <TrustCard icon={ShieldCheck} label="Cited protocols" value="Europe PMC verbatim methods" />
+              <TrustCard icon={Compass}     label="5-axis trace"    value="catches hypothesis-killers pre-bench" />
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/plan/demo-loop"
+                className="group inline-flex items-center gap-2 rounded-full border border-ice/30 bg-surface/70 px-4 py-2 font-mono text-eyebrow text-ice transition-all hover:border-ice/60 hover:bg-ice/10 hover:shadow-glow-ice"
+              >
+                <Zap className="h-3.5 w-3.5" />
+                Demo the learning loop
+                <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              <span className="font-mono text-label text-faint">
+                See a scientist correction propagate into the next plan — without re-prompting.
+              </span>
             </div>
           </motion.div>
         )}
@@ -589,31 +624,130 @@ function OverviewPanel({ plan, onCorrect }: { plan: ExperimentPlan; onCorrect: (
     { label: 'Domain',        key: 'domain' },
   ]
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <PanelCard title="Parsed hypothesis" action={<CorrectButton onClick={() => onCorrect('parsed', JSON.stringify(p, null, 2))} />}>
-        <dl className="space-y-2.5">
-          {fields.map((f, i) => (
-            <motion.div
-              key={f.key}
-              initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}
-              className="grid grid-cols-[110px_1fr] gap-3"
-            >
-              <dt className="font-mono text-eyebrow text-faint">{f.label}</dt>
-              <dd className="font-sans text-caption text-ink">{p[f.key] || '—'}</dd>
-            </motion.div>
-          ))}
-        </dl>
-      </PanelCard>
-      <PanelCard title="At a glance">
-        <ul className="space-y-3">
-          <Stat label="Total cost"     value={<><span className="text-ice">$</span><NumberCounter value={plan.budget.total_usd} /></>} />
-          <Stat label="Calendar days"  value={<><NumberCounter value={plan.timeline.total_days} /> <span className="text-faint">({plan.timeline.critical_path_days} crit)</span></>} />
-          <Stat label="Protocol steps" value={<NumberCounter value={plan.protocol.steps.length} />} />
-          <Stat label="Materials"      value={<><NumberCounter value={plan.materials.length} /> <span className="text-faint">({plan.grounding.materials_grounded} verified)</span></>} />
-          <Stat label="Lit QC refs"    value={<NumberCounter value={plan.literature_qc.references.length} />} />
-        </ul>
-      </PanelCard>
+    <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-2">
+        <PanelCard title="Parsed hypothesis" action={<CorrectButton onClick={() => onCorrect('parsed', JSON.stringify(p, null, 2))} />}>
+          <dl className="space-y-2.5">
+            {fields.map((f, i) => (
+              <motion.div
+                key={f.key}
+                initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}
+                className="grid grid-cols-[110px_1fr] gap-3"
+              >
+                <dt className="font-mono text-eyebrow text-faint">{f.label}</dt>
+                <dd className="font-sans text-caption text-ink">{p[f.key] || '—'}</dd>
+              </motion.div>
+            ))}
+          </dl>
+        </PanelCard>
+        <PanelCard title="At a glance">
+          <ul className="space-y-3">
+            <Stat label="Total cost"     value={<><span className="text-ice">$</span><NumberCounter value={plan.budget.total_usd} /></>} />
+            <Stat label="Calendar days"  value={<><NumberCounter value={plan.timeline.total_days} /> <span className="text-faint">({plan.timeline.critical_path_days} crit)</span></>} />
+            <Stat label="Protocol steps" value={<NumberCounter value={plan.protocol.steps.length} />} />
+            <Stat label="Materials"      value={<><NumberCounter value={plan.materials.length} /> <span className="text-faint">({plan.grounding.materials_grounded} verified)</span></>} />
+            <Stat label="Lit QC refs"    value={<NumberCounter value={plan.literature_qc.references.length} />} />
+            {plan.pricing && plan.pricing.priced_real > 0 && (
+              <Stat label="Live prices"  value={<><NumberCounter value={plan.pricing.priced_real} />/<NumberCounter value={plan.pricing.priced_total} /></>} />
+            )}
+          </ul>
+        </PanelCard>
+      </div>
+
+      {plan.realism_flags && plan.realism_flags.length > 0 && (
+        <RealismCard flags={plan.realism_flags} />
+      )}
+      {plan.compliance && plan.compliance.total > 0 && (
+        <ComplianceCard compliance={plan.compliance} />
+      )}
     </div>
+  )
+}
+
+const SEVERITY_TONE: Record<RealismSeverity, 'distorted' | 'drift' | 'ice'> = {
+  error: 'distorted',
+  warning: 'drift',
+  info: 'ice',
+}
+
+function RealismCard({ flags }: { flags: RealismFlag[] }) {
+  const counts = flags.reduce<Record<string, number>>((acc, f) => {
+    acc[f.severity] = (acc[f.severity] || 0) + 1
+    return acc
+  }, {})
+  return (
+    <PanelCard
+      title="PI realism check"
+      action={
+        <div className="flex items-center gap-1.5">
+          {(['error', 'warning', 'info'] as RealismSeverity[]).map((s) => counts[s] ? (
+            <span key={s}>
+              <Pill tone={SEVERITY_TONE[s]}>{counts[s]} {s}</Pill>
+            </span>
+          ) : null)}
+        </div>
+      }
+    >
+      <ul className="space-y-2">
+        {flags.map((f, i) => (
+          <motion.li
+            key={i}
+            initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
+            className={cn('rounded-lg border bg-surface/40 p-3',
+              f.severity === 'error' ? 'border-distorted/40'
+              : f.severity === 'warning' ? 'border-drift/40'
+              : 'border-ice/30')}
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <div>
+                <div className="font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">
+                  {f.category.replace('_', ' ')}{f.location ? ` · ${f.location}` : ''}
+                </div>
+                <p className="mt-1 font-sans text-caption text-ink">{f.message}</p>
+                {f.suggested_fix && (
+                  <p className="mt-1 font-sans text-label text-ice">→ {f.suggested_fix}</p>
+                )}
+                {f.excerpt && (
+                  <p className="mt-1 truncate font-mono text-label text-faint">&ldquo;{f.excerpt}&rdquo;</p>
+                )}
+              </div>
+              <Pill tone={SEVERITY_TONE[f.severity]}>{f.severity}</Pill>
+            </div>
+          </motion.li>
+        ))}
+      </ul>
+      <p className="mt-3 font-sans text-label text-faint">
+        Pure-rule pass — checks rpm-without-×g, buffer pH outside its useful range, missing controls / RRID / STR / IACUC, and stat design completeness.
+      </p>
+    </PanelCard>
+  )
+}
+
+function ComplianceCard({ compliance }: { compliance: ComplianceBadge }) {
+  const pct = compliance.total ? Math.round((compliance.score / compliance.total) * 100) : 0
+  const tone: 'faithful' | 'drift' | 'distorted' = pct >= 75 ? 'faithful' : pct >= 50 ? 'drift' : 'distorted'
+  return (
+    <PanelCard
+      title={`Reporting standard compliance · ${compliance.primary_standard}`}
+      action={<Pill tone={tone}>{compliance.score}/{compliance.total} satisfied · {pct}%</Pill>}
+    >
+      {compliance.summary && (
+        <p className="mb-3 font-sans text-caption text-dim">{compliance.summary}</p>
+      )}
+      <ul className="space-y-1.5">
+        {compliance.items.map((it, i) => (
+          <li key={i} className="flex items-start gap-2">
+            {it.satisfied
+              ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faithful" />
+              : <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-drift" />}
+            <div>
+              <div className={cn('font-sans text-caption', it.satisfied ? 'text-ink' : 'text-dim')}>{it.item}</div>
+              {it.note && <div className="font-mono text-label text-faint">{it.note}</div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </PanelCard>
   )
 }
 
@@ -711,6 +845,25 @@ function ProtocolPanel({ plan, onCorrect }: { plan: ExperimentPlan; onCorrect: (
                     ))}
                   </div>
                 )}
+                {s.source_excerpt && (
+                  <div className="mt-3 rounded-lg border border-ice/20 bg-ice/5 p-2.5">
+                    <div className="flex items-center gap-1.5 font-mono text-label text-ice">
+                      <Quote className="h-3 w-3" />
+                      VERBATIM FROM {typeof s.source_ref_index === 'number'
+                        ? `REF ${s.source_ref_index}`
+                        : 'SOURCE'}
+                    </div>
+                    <p className="mt-1 font-sans text-label italic text-dim">&ldquo;{s.source_excerpt}&rdquo;</p>
+                  </div>
+                )}
+                {s.adaptations && s.adaptations.length > 0 && (
+                  <div className="mt-2 rounded-lg border border-border bg-surface/40 p-2.5">
+                    <div className="font-mono text-label text-faint">ADAPTATIONS VS. SOURCE</div>
+                    <ul className="mt-1 space-y-0.5 font-sans text-label text-dim">
+                      {s.adaptations.map((a, i) => <li key={i}>• {a}</li>)}
+                    </ul>
+                  </div>
+                )}
               </div>
             </motion.li>
           ))}
@@ -746,15 +899,33 @@ function MaterialsPanel({ plan, onCorrect }: { plan: ExperimentPlan; onCorrect: 
   const groundedPct = plan.grounding.materials_total
     ? Math.round((plan.grounding.materials_grounded / plan.grounding.materials_total) * 100)
     : 0
+  const pricedReal = plan.pricing?.priced_real ?? 0
+  const pricedTotal = plan.pricing?.priced_total ?? plan.materials.length
+  const [orderOpen, setOrderOpen] = useState(false)
   return (
     <PanelCard
       title={`Materials (${plan.materials.length})`}
       action={
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Pill tone={groundedPct >= 75 ? 'faithful' : 'drift'}>
             {plan.grounding.materials_grounded}/{plan.grounding.materials_total} verified
           </Pill>
+          {pricedReal > 0 && (
+            <Pill tone="ice">{pricedReal}/{pricedTotal} live-priced</Pill>
+          )}
+          <button
+            onClick={() => setOrderOpen(true)}
+            className="inline-flex items-center gap-1 rounded-md border border-ice/30 bg-ice/10 px-2 py-1 font-mono text-eyebrow text-ice transition-colors hover:bg-ice/20"
+          >
+            <ShoppingCart className="h-3 w-3" /> Order list
+          </button>
           <CorrectButton onClick={() => onCorrect(plan.materials.map(m => `${m.name} | ${m.supplier} ${m.catalog_number} | ${m.quantity} | $${m.unit_price_usd}`).join('\n'))} />
+          <OrderListModal
+            open={orderOpen}
+            materials={plan.materials}
+            hypothesis={plan.hypothesis}
+            onClose={() => setOrderOpen(false)}
+          />
         </div>
       }
     >
@@ -798,7 +969,12 @@ function MaterialsPanel({ plan, onCorrect }: { plan: ExperimentPlan; onCorrect: 
                   )}
                 </td>
                 <td className="px-2 py-2.5 font-mono text-caption text-dim">{m.quantity}</td>
-                <td className="px-2 py-2.5 font-mono text-caption text-ink">${m.unit_price_usd.toFixed(2)}</td>
+                <td className="px-2 py-2.5 font-mono text-caption text-ink">
+                  <span className="inline-flex items-center gap-1.5">
+                    ${m.unit_price_usd.toFixed(2)}
+                    <PriceSourceBadge source={m.unit_price_source} />
+                  </span>
+                </td>
               </motion.tr>
             ))}
           </tbody>
@@ -944,6 +1120,411 @@ function ValidationPanel({ plan, onCorrect }: { plan: ExperimentPlan; onCorrect:
         </motion.div>
       </dl>
     </PanelCard>
+  )
+}
+
+/* ─────────────────────────── Hypothesis Trace ─────────────────────────── */
+
+const CERTAINTY_TONE: Record<GradeCertainty, 'faithful' | 'ice' | 'drift' | 'distorted'> = {
+  high: 'faithful',
+  moderate: 'ice',
+  low: 'drift',
+  very_low: 'distorted',
+}
+
+const CERTAINTY_LABEL: Record<GradeCertainty, string> = {
+  high: 'HIGH certainty',
+  moderate: 'MODERATE certainty',
+  low: 'LOW certainty',
+  very_low: 'VERY LOW certainty',
+}
+
+const AXIS_LABEL: Record<ClaimAxis, string> = {
+  mechanism: 'Mechanism',
+  magnitude: 'Magnitude',
+  specificity: 'Specificity',
+  comparator: 'Comparator',
+  operationalization: 'Operationalization',
+}
+
+const AXIS_BLURB: Record<ClaimAxis, string> = {
+  mechanism: 'Does the proposed pathway produce the predicted effect?',
+  magnitude: 'Is the predicted effect size in the published distribution?',
+  specificity: 'Does the model system support this — can the intervention reach its site of action?',
+  comparator: 'Is the named baseline a real, current standard of practice?',
+  operationalization: 'Is the outcome measurable here with a single accepted assay?',
+}
+
+function WeakestAxisCallout({ callout, certainty, onClick }: {
+  callout: string
+  certainty: GradeCertainty
+  onClick: () => void
+}) {
+  const tone = CERTAINTY_TONE[certainty] || 'drift'
+  return (
+    <motion.button
+      initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
+      onClick={onClick}
+      className={cn(
+        'mt-4 flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left transition-all',
+        tone === 'distorted' ? 'border-distorted/40 bg-distorted/10 hover:bg-distorted/15'
+          : tone === 'drift' ? 'border-drift/40 bg-drift/10 hover:bg-drift/15'
+          : tone === 'ice'   ? 'border-ice/40 bg-ice/10 hover:bg-ice/15'
+                              : 'border-faithful/40 bg-faithful/10 hover:bg-faithful/15',
+      )}
+    >
+      <Compass className={cn('mt-0.5 h-4 w-4 shrink-0',
+        tone === 'distorted' ? 'text-distorted'
+          : tone === 'drift' ? 'text-drift'
+          : tone === 'ice'   ? 'text-ice'
+                              : 'text-faithful')} />
+      <div className="flex-1">
+        <div className="font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">
+          Hypothesis trace · {CERTAINTY_LABEL[certainty]}
+        </div>
+        <div className="mt-1 font-sans text-caption text-ink">{callout}</div>
+        <div className="mt-1.5 font-mono text-label text-faint">Click to inspect all five axes →</div>
+      </div>
+    </motion.button>
+  )
+}
+
+function HypothesisTracePanel({ plan }: { plan: ExperimentPlan }) {
+  const trace = plan.hypothesis_trace
+  if (!trace) {
+    return (
+      <PanelCard title="Hypothesis trace">
+        <p className="font-sans text-caption text-faint">No trace was generated for this plan.</p>
+      </PanelCard>
+    )
+  }
+  const f = trace.falsifiability
+  return (
+    <div className="space-y-4">
+      <PanelCard title="Falsifiability pre-check">
+        <div className="grid gap-3 sm:grid-cols-4">
+          <FalsifyTile label="Falsifiable" ok={f.is_falsifiable} />
+          <FalsifyTile label="Threshold" ok={f.threshold_operationalized} />
+          <FalsifyTile label="Comparator" ok={f.comparator_realistic} />
+          <FalsifyTile label="Outcome measurable" ok={f.outcome_measurable} />
+        </div>
+        {f.issues && f.issues.length > 0 && (
+          <ul className="mt-4 space-y-1 font-sans text-caption text-dim">
+            {f.issues.map((i, idx) => (
+              <li key={idx} className="flex items-start gap-2">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-drift" /> {i}
+              </li>
+            ))}
+          </ul>
+        )}
+        {f.suggestion && (
+          <p className="mt-3 rounded-lg border border-ice/20 bg-ice/5 px-3 py-2 font-sans text-caption text-ice">
+            Suggested rewrite: {f.suggestion}
+          </p>
+        )}
+      </PanelCard>
+
+      {trace.effect_size && <EffectSizeCard effect={trace.effect_size} />}
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {trace.sub_claims.map((c, idx) => (
+          <AxisClaimCard key={c.axis} claim={c} index={idx} highlighted={c.axis === trace.weakest_axis} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function FalsifyTile({ label, ok }: { label: string; ok: boolean }) {
+  return (
+    <div className={cn('flex items-center gap-2 rounded-lg border bg-surface/40 px-3 py-2',
+      ok ? 'border-faithful/30' : 'border-distorted/30')}>
+      {ok
+        ? <CheckCircle2 className="h-4 w-4 text-faithful" />
+        : <AlertTriangle className="h-4 w-4 text-distorted" />}
+      <span className={cn('font-mono text-label uppercase tracking-[0.18em]',
+        ok ? 'text-faithful' : 'text-distorted')}>{label}</span>
+    </div>
+  )
+}
+
+function AxisClaimCard({ claim, index, highlighted }: {
+  claim: AxisClaim; index: number; highlighted: boolean
+}) {
+  const tone = CERTAINTY_TONE[claim.certainty] || 'drift'
+  const total = claim.supports_count + claim.refutes_count + claim.neutral_count
+  const sPct = total ? (claim.supports_count / total) * 100 : 0
+  const rPct = total ? (claim.refutes_count / total) * 100 : 0
+  const nPct = total ? (claim.neutral_count / total) * 100 : 0
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.07 }}
+      className={cn('rounded-xl border bg-surface/70 p-5 transition-colors',
+        highlighted ? 'border-distorted/40 shadow-[0_0_50px_-25px_rgba(255,77,109,0.5)]' : 'border-border')}
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <div>
+          <div className="font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">
+            {AXIS_LABEL[claim.axis]}{highlighted && ' · weakest'}
+          </div>
+          <h4 className="mt-1 font-display text-body italic text-ink">{claim.sub_claim}</h4>
+          <p className="mt-1 font-sans text-label text-faint">{AXIS_BLURB[claim.axis]}</p>
+        </div>
+        <Pill tone={tone}>{CERTAINTY_LABEL[claim.certainty]}</Pill>
+      </div>
+
+      {total > 0 && (
+        <div className="mt-3 flex h-2 w-full overflow-hidden rounded-full border border-border bg-surface/40">
+          <div className="bg-faithful/70" style={{ width: `${sPct}%` }} title={`${claim.supports_count} supports`} />
+          <div className="bg-distorted/70" style={{ width: `${rPct}%` }} title={`${claim.refutes_count} refutes`} />
+          <div className="bg-faint/40" style={{ width: `${nPct}%` }} title={`${claim.neutral_count} neutral`} />
+        </div>
+      )}
+      <div className="mt-1.5 font-mono text-label text-faint">
+        {claim.supports_count} supports · {claim.refutes_count} refutes · {claim.neutral_count} neutral
+      </div>
+
+      {claim.rationale && (
+        <p className="mt-3 font-sans text-caption text-dim">{claim.rationale}</p>
+      )}
+
+      {claim.downgrade_reasons && claim.downgrade_reasons.length > 0 && (
+        <ul className="mt-3 space-y-0.5 font-sans text-label text-faint">
+          {claim.downgrade_reasons.map((r, i) => <li key={i}>· {r}</li>)}
+        </ul>
+      )}
+
+      {claim.top_evidence && claim.top_evidence.length > 0 && (
+        <ul className="mt-4 space-y-2 border-t border-border/60 pt-3">
+          {claim.top_evidence.map((e, i) => {
+            const stanceTone =
+              e.stance === 'refutes' ? 'border-distorted/30 bg-distorted/5'
+              : e.stance === 'supports' ? 'border-faithful/30 bg-faithful/5'
+              : 'border-border bg-surface/40'
+            const stanceText =
+              e.stance === 'refutes' ? 'text-distorted'
+              : e.stance === 'supports' ? 'text-faithful'
+              : 'text-dim'
+            return (
+              <li key={i} className={cn('rounded-md border p-2.5', stanceTone)}>
+                <div className={cn('font-mono text-label uppercase tracking-[0.18em]', stanceText)}>
+                  {e.stance}{e.source_year ? ` · ${e.source_year}` : ''}
+                </div>
+                {e.quote && <p className="mt-1 font-sans text-caption italic text-ink">&ldquo;{e.quote}&rdquo;</p>}
+                {e.source_url && (
+                  <a href={e.source_url} target="_blank" rel="noreferrer"
+                     className="mt-1 inline-flex items-center gap-1 font-mono text-label text-ice hover:underline">
+                    {e.source_title?.slice(0, 80) || e.source_url}
+                    <ExternalLink className="h-2.5 w-2.5" />
+                  </a>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </motion.div>
+  )
+}
+
+function EffectSizeCard({ effect }: { effect: EffectSizeHistogram }) {
+  const maxCount = Math.max(...effect.bins.map((b) => b.count), 1)
+  return (
+    <PanelCard title={`Reported effect-size distribution (${effect.metric})`}>
+      <div className="mb-3 flex flex-wrap items-baseline gap-3">
+        <span className="font-mono text-label text-faint">N = {effect.n_papers} papers</span>
+        {effect.median_reported != null && (
+          <span className="font-mono text-label text-faint">median = {effect.median_reported}</span>
+        )}
+        {effect.user_predicted_value != null && (
+          <span className="font-mono text-label text-ice">your prediction = {effect.user_predicted_value}</span>
+        )}
+        {effect.user_percentile != null && (
+          <span className="font-mono text-label text-plasma">{effect.user_percentile}th percentile</span>
+        )}
+        <Pill tone={effect.extraction_confidence === 'high' ? 'faithful' : effect.extraction_confidence === 'medium' ? 'ice' : 'drift'}>
+          {effect.extraction_confidence} confidence
+        </Pill>
+      </div>
+      <div className="space-y-2">
+        {effect.bins.map((b, i) => {
+          const pct = (b.count / maxCount) * 100
+          return (
+            <div key={i}>
+              <div className="flex items-baseline justify-between font-mono text-label">
+                <span className="text-dim">{b.label}</span>
+                <span className="text-faint">n = {b.count}</span>
+              </div>
+              <div className="relative h-2 w-full overflow-hidden rounded-full bg-surface/40">
+                <motion.div
+                  initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.7, delay: i * 0.05 }}
+                  className="h-full rounded-full bg-gradient-to-r from-ice/60 via-plasma/60 to-faithful/60"
+                />
+              </div>
+              {b.examples.length > 0 && (
+                <div className="mt-0.5 truncate font-sans text-label text-faint">
+                  e.g. {b.examples.slice(0, 2).join(' · ')}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      <p className="mt-4 font-sans text-label text-faint">
+        Honest framing: this is the <em>reported</em> effect-size distribution from retrieved abstracts — not a meta-analysis. Confidence reflects how reliably numeric effects could be parsed from the abstracts.
+      </p>
+    </PanelCard>
+  )
+}
+
+/* ─────────────────────────── Feasibility ─────────────────────────── */
+
+const VERDICT_TONE: Record<string, 'faithful' | 'drift' | 'distorted' | 'plasma'> = {
+  green: 'faithful',
+  yellow: 'drift',
+  red: 'distorted',
+  unknown: 'plasma',
+}
+
+function FeasibilityPanel({ plan }: { plan: ExperimentPlan }) {
+  const flags = plan.feasibility_flags || []
+  if (flags.length === 0) {
+    return (
+      <PanelCard title="Feasibility checks">
+        <p className="font-sans text-caption text-faint">No feasibility checks ran for this plan.</p>
+      </PanelCard>
+    )
+  }
+  const overall = flags.find((f) => f.target === 'overall')
+  const others = flags.filter((f) => f !== overall)
+  return (
+    <div className="space-y-4">
+      {overall && (
+        <PanelCard title="Overall feasibility">
+          <div className="flex items-center gap-3">
+            <Pill tone={VERDICT_TONE[overall.verdict] || 'drift'}>
+              {overall.verdict.toUpperCase()}
+            </Pill>
+            <span className="font-sans text-caption text-dim">{overall.message}</span>
+          </div>
+        </PanelCard>
+      )}
+      <PanelCard title={`Per-dependency checks (${others.length})`}>
+        <ul className="space-y-2">
+          {others.map((f, i) => (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
+              className={cn('rounded-lg border bg-surface/40 p-3',
+                f.verdict === 'red' ? 'border-distorted/40'
+                : f.verdict === 'yellow' ? 'border-drift/40'
+                : f.verdict === 'green' ? 'border-faithful/40'
+                : 'border-border')}
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <div>
+                  <div className="font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">
+                    {f.source.replace('_', ' ')}{f.blocking ? ' · BLOCKING' : ''}
+                  </div>
+                  <div className="mt-0.5 font-sans text-caption text-ink">{f.target}</div>
+                </div>
+                <Pill tone={VERDICT_TONE[f.verdict] || 'drift'}>{f.verdict}</Pill>
+              </div>
+              <p className="mt-1.5 font-sans text-caption text-dim">{f.message}</p>
+              {f.detail_url && (
+                <a href={f.detail_url} target="_blank" rel="noreferrer"
+                   className="mt-1.5 inline-flex items-center gap-1 font-mono text-label text-ice hover:underline">
+                  Source <ExternalLink className="h-2.5 w-2.5" />
+                </a>
+              )}
+            </motion.li>
+          ))}
+        </ul>
+      </PanelCard>
+    </div>
+  )
+}
+
+/* ─────────────────────────── Synopsis ─────────────────────────── */
+
+function SynopsisCard({ synopsis }: { synopsis: StudyDesignSynopsis }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+      className="mt-4 rounded-2xl border border-border-bright bg-surface/80 p-6"
+    >
+      <div className="flex items-baseline justify-between gap-3">
+        <div>
+          <div className="font-mono text-eyebrow uppercase tracking-[0.2em] text-faint">Study design synopsis</div>
+          {synopsis.title && (
+            <h3 className="mt-1 font-display text-display-sm italic text-ink">{synopsis.title}</h3>
+          )}
+        </div>
+        <Pill tone="ice">{synopsis.glp_status}</Pill>
+      </div>
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        {synopsis.rows.map((r, i) => (
+          <div key={i} className="rounded-lg border border-border bg-surface/50 p-3">
+            <div className="font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">{r.label}</div>
+            <div className="mt-1 font-sans text-caption text-ink">{r.value}</div>
+          </div>
+        ))}
+      </div>
+      {(synopsis.deliverables.length > 0 || synopsis.acceptance_criteria.length > 0) && (
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {synopsis.deliverables.length > 0 && (
+            <div className="rounded-lg border border-border bg-surface/40 p-3">
+              <div className="flex items-center gap-1.5 font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">
+                <ListChecks className="h-3 w-3" /> Deliverables
+              </div>
+              <ul className="mt-1 space-y-0.5 font-sans text-caption text-dim">
+                {synopsis.deliverables.map((d, i) => <li key={i}>· {d}</li>)}
+              </ul>
+            </div>
+          )}
+          {synopsis.acceptance_criteria.length > 0 && (
+            <div className="rounded-lg border border-border bg-surface/40 p-3">
+              <div className="flex items-center gap-1.5 font-mono text-eyebrow uppercase tracking-[0.18em] text-faint">
+                <Target className="h-3 w-3" /> Acceptance criteria
+              </div>
+              <ul className="mt-1 space-y-0.5 font-sans text-caption text-dim">
+                {synopsis.acceptance_criteria.map((a, i) => <li key={i}>· {a}</li>)}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+      {synopsis.qa_clause && (
+        <p className="mt-4 rounded-lg border border-ice/20 bg-ice/5 px-3 py-2 font-sans text-caption text-ice">
+          QA: {synopsis.qa_clause}
+        </p>
+      )}
+    </motion.div>
+  )
+}
+
+/* ─────────────────────────── Price source badge ─────────────────────────── */
+
+function PriceSourceBadge({ source }: { source?: string }) {
+  if (!source || source === 'llm_estimate') {
+    return (
+      <span title="LLM estimate — confirm with supplier" className="inline-flex h-3.5 items-center rounded-sm border border-drift/40 bg-drift/10 px-1 font-mono text-[9px] uppercase tracking-[0.12em] text-drift">
+        est
+      </span>
+    )
+  }
+  if (source === 'unavailable') {
+    return (
+      <span className="inline-flex h-3.5 items-center rounded-sm border border-border bg-surface px-1 font-mono text-[9px] uppercase text-faint">
+        n/a
+      </span>
+    )
+  }
+  // atcc_html / sigma_graphql / thermo_html → real
+  return (
+    <span title={`Live price from ${source.replace('_', ' ')}`} className="inline-flex h-3.5 items-center gap-0.5 rounded-sm border border-faithful/40 bg-faithful/10 px-1 font-mono text-[9px] uppercase tracking-[0.12em] text-faithful">
+      <CheckCircle2 className="h-2.5 w-2.5" /> live
+    </span>
   )
 }
 

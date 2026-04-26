@@ -48,7 +48,20 @@ from app.pipeline.timeline_planner import plan_timeline
 from app.pipeline.budget_estimator import estimate_budget
 from app.pipeline.validation_designer import design_validation
 from app.pipeline.grounding.protocol_grounder import find_protocols
+from app.pipeline.grounding.europepmc_methods import search_methods as search_europepmc_methods
+from app.pipeline.grounding.atcc_pricer import price_atcc_materials
 from app.pipeline.feedback_store import add_feedback, list_feedback
+from app.pipeline.realism_linter import lint_plan
+from app.pipeline.rrid_helper import annotate_materials_with_rrid_stub
+from app.pipeline.claim_tracing import trace_hypothesis
+from app.pipeline.feasibility import run_feasibility_checks
+from app.pipeline.synopsis_writer import write_synopsis
+from app.pipeline.effect_size_extractor import extract_effect_sizes
+from app.pipeline.miqe_critic import critique_compliance
+from app.pipeline.workforce_planner import plan_workforce
+from app.pipeline.narrative_writer import write_narrative
+from app.pipeline.ctg_builder import build_ctg
+from app.pipeline.risk_register import build_risk_register, build_method_checklist
 
 app = FastAPI(
     title="SourceChain API",
@@ -335,36 +348,124 @@ async def analyze(request: AnalyzeRequest):
     )
 
 
+def _build_query_for_pmc(parsed: dict) -> str:
+    parts = [parsed.get("intervention", ""), parsed.get("model_system", ""),
+             parsed.get("outcome_metric", "")]
+    return " ".join(p for p in parts if p and p != "unspecified").strip()
+
+
 @app.post("/plan", response_model=ExperimentPlan)
 async def plan(request: PlanRequest):
     """Turn a scientific hypothesis into a runnable experiment plan grounded in
-    real published protocols and real supplier catalog numbers."""
+    real published protocols, real supplier catalog numbers + prices, an
+    adversarial 5-axis hypothesis trace, feasibility checks, and a study
+    design synopsis."""
     start = time.time()
     hypothesis = request.hypothesis.strip()
     log("plan", f"━━━ /plan received: {hypothesis!r}")
 
     parsed = await asyncio.to_thread(parse_hypothesis, hypothesis)
 
-    # Stage 1: literature QC + protocol grounding fire in parallel.
-    qc, protocol_refs = await asyncio.gather(
+    # Stage 1 (parallel): lit QC, protocol grounding (Exa), Europe PMC methods, and
+    # adversarial hypothesis trace all fire at once.
+    pmc_query = _build_query_for_pmc(parsed) or hypothesis
+    qc, protocol_refs_exa, pmc_refs, hyp_trace = await asyncio.gather(
         run_literature_qc(hypothesis, parsed),
         find_protocols(parsed, hypothesis),
+        search_europepmc_methods(pmc_query),
+        trace_hypothesis(hypothesis, parsed),
     )
 
-    # Stage 2: synthesize the protocol citing the grounded refs.
+    # Merge protocol refs: prefer Europe PMC entries (they carry verbatim methods_excerpt)
+    # interleaved with Exa hits.
+    pmc_as_refs = [
+        {
+            "source": "europepmc",
+            "title": p["title"],
+            "url": p["url"],
+            "doi": p.get("doi", ""),
+            "snippet": (p.get("methods_excerpt") or "")[:500],
+            "methods_excerpt": p.get("methods_excerpt", ""),
+        }
+        for p in (pmc_refs or [])
+        if p.get("methods_excerpt")
+    ]
+    protocol_refs = (pmc_as_refs + (protocol_refs_exa or []))[:8]
+
+    # Stage 2: protocol synthesis — now sees verbatim methods excerpts.
     protocol = await asyncio.to_thread(synthesize_protocol, hypothesis, parsed, protocol_refs)
 
-    # Stage 3: materials (real catalog lookup), timeline, validation in parallel.
+    # Stage 3: materials, timeline, validation in parallel.
     materials, timeline, validation = await asyncio.gather(
         resolve_materials(parsed, protocol["steps"]),
         asyncio.to_thread(plan_timeline, parsed, protocol["steps"]),
         asyncio.to_thread(design_validation, hypothesis, parsed),
     )
 
+    # RRID stubs + ATCC live pricing.
+    annotate_materials_with_rrid_stub(materials)
+    materials = await price_atcc_materials(materials)
+
+    # Stage 4: synopsis, MIQE compliance, effect-size, feasibility, realism linter — all parallel.
+    qc_candidates_for_effect = []
+    for r in (qc.get("references") or [])[:10]:
+        qc_candidates_for_effect.append({
+            "title": r.get("title", ""),
+            "abstract": r.get("similarity_note", ""),
+            "url": r.get("url", ""),
+            "year": r.get("year"),
+        })
+    # Also feed any abstracts surfaced by the trace's top evidence.
+    trace_evidence_flat = []
+    for sc in (hyp_trace.get("sub_claims") or []):
+        for e in (sc.get("top_evidence") or [])[:2]:
+            trace_evidence_flat.append({
+                "quote": e.get("quote", ""),
+                "source_url": e.get("source_url", ""),
+                "source_title": e.get("source_title", ""),
+            })
+
+    synopsis_task = asyncio.to_thread(write_synopsis, hypothesis, parsed, validation, protocol["steps"])
+    miqe_task = asyncio.to_thread(critique_compliance, parsed, protocol["steps"], validation)
+    effect_task = asyncio.to_thread(extract_effect_sizes, parsed, qc_candidates_for_effect, trace_evidence_flat)
+    feasibility_task = run_feasibility_checks(parsed, materials, protocol_refs)
+    workforce_task = asyncio.to_thread(plan_workforce, parsed, protocol["steps"], timeline)
+
+    synopsis, compliance, effect_size, feasibility_flags, workforce = await asyncio.gather(
+        synopsis_task, miqe_task, effect_task, feasibility_task, workforce_task,
+    )
+
+    # Merge effect_size into hypothesis_trace (the schema places it there).
+    if effect_size:
+        hyp_trace["effect_size"] = effect_size
+
+    # Realism linter (synchronous, fast).
+    realism_flags = lint_plan(parsed, protocol["steps"], materials, validation)
+
+    # Risk register depends on realism + feasibility + trace; narrative depends on trace + protocol + validation.
+    # Both are LLM calls — run them in parallel.
+    risk_task = asyncio.to_thread(
+        build_risk_register, parsed, protocol["steps"], validation,
+        realism_flags, feasibility_flags, hyp_trace,
+    )
+    narrative_task = asyncio.to_thread(
+        write_narrative, hypothesis, parsed, qc, hyp_trace, protocol["steps"], validation,
+    )
+    risk_register, narrative = await asyncio.gather(risk_task, narrative_task)
+
+    # CTG is a pure-function build over the trace + validation.
+    ctg = build_ctg(hypothesis, parsed, hyp_trace, validation)
+
     budget = estimate_budget(materials, timeline)
 
     grounded_materials = sum(1 for m in materials if not m.get("catalog_unverified"))
     grounded_steps = sum(1 for s in protocol["steps"] if s.get("grounded_refs"))
+    priced_real = sum(1 for m in materials if m.get("unit_price_source") and m["unit_price_source"] != "llm_estimate")
+
+    by_source: dict[str, int] = {}
+    for m in materials:
+        src = m.get("unit_price_source") or "llm_estimate"
+        by_source[src] = by_source.get(src, 0) + 1
 
     warnings = []
     if qc["signal"] == "exact_match_found":
@@ -378,11 +479,22 @@ async def plan(request: PlanRequest):
         warnings.append("No published protocol references were retrieved; protocol steps are not grounded in a specific publication.")
     if not protocol["steps"]:
         warnings.append("Protocol synthesis returned no steps — re-run or refine the hypothesis.")
+    if hyp_trace.get("weakest_axis_callout"):
+        # Surface the weakest-axis callout as a top-level warning too.
+        warnings.append(hyp_trace["weakest_axis_callout"])
+    blocking_feas = [f for f in feasibility_flags if f.get("blocking")]
+    if blocking_feas:
+        warnings.append(
+            f"Feasibility check found {len(blocking_feas)} blocking issue(s): "
+            + "; ".join(f["message"] for f in blocking_feas[:2])
+        )
 
     latency_ms = int((time.time() - start) * 1000)
     log("plan", f"━━━ done in {latency_ms} ms | "
         f"materials grounded={grounded_materials}/{len(materials)} | "
-        f"protocol steps cited={grounded_steps}/{len(protocol['steps'])}")
+        f"priced_real={priced_real}/{len(materials)} | "
+        f"protocol steps cited={grounded_steps}/{len(protocol['steps'])} | "
+        f"weakest_axis={hyp_trace.get('weakest_axis')}")
 
     return ExperimentPlan(
         hypothesis=hypothesis,
@@ -402,6 +514,16 @@ async def plan(request: PlanRequest):
             "protocol_steps_cited": grounded_steps,
             "protocol_steps_total": len(protocol["steps"]),
         },
+        realism_flags=realism_flags,
+        pricing={
+            "priced_real": priced_real,
+            "priced_total": len(materials),
+            "by_source": by_source,
+        },
+        hypothesis_trace=hyp_trace,
+        feasibility_flags=feasibility_flags,
+        synopsis=synopsis,
+        compliance=compliance,
     )
 
 
@@ -430,3 +552,78 @@ def get_feedback(limit: int = 50):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/plan/demo-loop")
+async def plan_demo_loop():
+    """Hardcoded learning-loop demo. Returns Plan A (with a known weak step) and
+    Plan B (with the scientist correction applied). Pure-function — no LLM calls,
+    no network. Used by the front-end's `Demo learning loop` screen."""
+    plan_a_step = {
+        "step": 2,
+        "title": "Prepare cryoprotective medium",
+        "description": (
+            "Mix 5% w/v trehalose in 95% FBS with 5% DMSO. Equilibrate at 4 °C for 10 min "
+            "before adding to cells (ref 1)."
+        ),
+        "duration_minutes": 15,
+        "critical_parameters": ["trehalose concentration", "DMSO concentration"],
+        "grounded_refs": [1],
+        "source_excerpt": (
+            "Cells were resuspended in freezing medium consisting of 90% FBS / 10% DMSO and "
+            "transferred to a controlled-rate freezing container."
+        ),
+        "source_ref_index": 1,
+        "adaptations": ["Substituted 5% trehalose for part of the FBS"],
+    }
+    plan_b_step = {
+        "step": 2,
+        "title": "Prepare cryoprotective medium",
+        "description": (
+            "Mix 10% w/v trehalose with 5% DMSO in 85% FBS. Equilibrate at 4 °C for 10 min "
+            "before adding to cells (refs 1, 2). Reflects scientist correction stored in the "
+            "feedback flywheel."
+        ),
+        "duration_minutes": 15,
+        "critical_parameters": [
+            "trehalose concentration ≥ 10% w/v",
+            "DMSO concentration 5%",
+            "equilibration time at 4 °C",
+        ],
+        "grounded_refs": [1, 2],
+        "source_excerpt": (
+            "Cells were resuspended in freezing medium consisting of 90% FBS / 10% DMSO and "
+            "transferred to a controlled-rate freezing container."
+        ),
+        "source_ref_index": 1,
+        "adaptations": [
+            "Increased trehalose to 10% w/v (per scientist correction)",
+            "Held DMSO at 5% to limit cytotoxicity",
+        ],
+    }
+    correction = {
+        "section": "protocol",
+        "original": (
+            "Mix 5% w/v trehalose in 95% FBS with 5% DMSO. Equilibrate at 4 °C for 10 min "
+            "before adding to cells (ref 1)."
+        ),
+        "correction": (
+            "Use 10% w/v trehalose, reduce DMSO to 5%. Reason: 5% trehalose alone is "
+            "insufficient for HeLa membrane stabilization at low temperature."
+        ),
+        "rationale": (
+            "Empirical from prior cryopreservation runs — 5% w/v trehalose without higher DMSO "
+            "drops post-thaw viability ~12pp below the 10% trehalose / 5% DMSO baseline."
+        ),
+        "scientist_id": "demo",
+    }
+    return {
+        "hypothesis": (
+            "Replacing sucrose with trehalose as a cryoprotectant in the freezing medium will "
+            "increase post-thaw viability of HeLa cells by at least 15 percentage points "
+            "compared to the standard DMSO protocol."
+        ),
+        "plan_a_step": plan_a_step,
+        "plan_b_step": plan_b_step,
+        "correction": correction,
+    }
